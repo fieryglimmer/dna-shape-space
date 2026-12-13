@@ -24,6 +24,7 @@ pub struct SequenceVsShapeComparison {
     pub length_bp: usize,
     pub sequence_identity: f64,
     pub shape_similarity: f64,
+    pub min_step_similarity: f64,
     pub failure_mode: String,
 }
 
@@ -230,7 +231,7 @@ mod tests {
     fn test_catalog_of_failures_cryptic_biophysical_collapse() {
         let cmp = diagnose_letter_fallacy("AAAAAAAA", "AAACGAAA").unwrap();
         assert_eq!(cmp.sequence_identity, 0.75);
-        assert!(0.65 >= cmp.shape_similarity);
+        assert!(0.45 >= cmp.min_step_similarity);
         assert!(cmp.failure_mode.starts_with("CRYPTIC_BIOPHYSICAL_COLLAPSE"));
     }
 
