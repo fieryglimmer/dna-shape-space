@@ -18,3 +18,11 @@
 
 ## 4. Reproducible Artifacts & Provenance
 - All FASTA inputs (`data/*.fa`), ES256-signed shape-space manifests (`data/*.attest.json`), 3D `.pdb` backbones (`data/*.pdb`), and run logs (`logs/*`) are versioned in `fieryglimmer/dna-shape-space` and verified on every push via GitHub Actions CI.
+## 5. Multi-Promoter 2-mer vs. 5-mer Correlation Matrix (GRCh38)
+
+| Human Promoter (GRCh38) | Length | MGW Pearson *r* | EP Pearson *r* | Stiffness *r* | MGW RMSE | Max Syntactic Shift |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| *HBB* (chr11) | 141 bp | 0.9446 | 0.9157 | 0.9808 | 0.2343 Å | Step 9 (0.46 Å) |
+| *TP53* (chr17) | 151 bp | 0.9607 | 0.9426 | 0.9859 | 0.2163 Å | Step 31 (0.46 Å) |
+| *MYC* (chr8) | 151 bp | 0.9460 | 0.9152 | 0.9816 | 0.2956 Å | Step 144 (0.46 Å) |
+| *BRCA1* (chr17) | 151 bp | 0.9642 | 0.9491 | 0.9844 | 0.2490 Å | Step 14 (0.46 Å) |
