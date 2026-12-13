@@ -31,3 +31,12 @@
 - **M2 — Macroscopic Supercoiling (`Lk = Tw + Wr`) & 3D Backbone Export:** Modeled plectoneme buckling regimes and `.pdb` / HTML5 Canvas trajectories (`viewer.html`).
 - **M3 — Dual-System `2-mer` vs `5-mer` Syntactic Correlator:** Demonstrated bulk promoter concordance (`r = 0.945–0.964`) interrupted by `0.46 A` non-local syntactic override check spots across *HBB*, *TP53*, *MYC*, and *BRCA1*.
 - **M4 — Operational Opcodes & Boolean Gate Architecture (`--opcodes`):** Replaced legacy gene-name and helical-turn indexing with content-addressed `gram:<16-hex>` opcode chains (`SLEEP`, `WAKE`, `OPERATE`, `PAUSE`, `INTERRUPT`, `KILL`, `DIE`).
+## 7. Decoded Check-Spot Opcode & Boolean Gate Programs (`gram:<16-hex>`)
+
+| Regulatory Locus / State | Grammar ID (`gram:<16-hex>`) | Check Spots | Decoded Opcodes | Active Boolean Gates | Functional Control Signature |
+| :--- | :---: | :---: | :--- | :--- | :--- |
+| ***HBB* (GRCh38)** | `gram:eaa93bd9aefae073` | `25` | `WAKE:21`, `OPERATE:1`, `KILL:2`, `INTERRUPT:1` | `AND`, `NAND`, `OR`, `XOR` | Classic TATA-box `OPERATE` (`AND`) promoter with redundant `WAKE` (`OR`) priming and torsional `INTERRUPT` (`XOR`). |
+| ***TP53* (GRCh38)** | `gram:d375f08877987e15` | `18` | `WAKE:17`, `DIE:1` | `OR`, `XOR` | TATA-less, hair-trigger `WAKE` (`OR`) circuit armed with a terminal `DIE` (`XOR`) cascade checkpoint. |
+| ***MYC* P2 (GRCh38)** | `gram:45a75b270a706a52` | `50` | `WAKE:47`, `OPERATE:1`, `KILL:1`, `INTERRUPT:1` | `AND`, `NAND`, `OR`, `XOR` | High-density `WAKE` (`47` syntactic priming spots) driving an `OPERATE` initiation gate. |
+| ***BRCA1* Active (GRCh38)** | `gram:811a239bf610f632` | `31` | `WAKE:24`, `PAUSE:1`, `KILL:5`, `INTERRUPT:1` | `NAND`, `OR`, `XOR` | Unmethylated bidirectional repair promoter regulated by a promoter-proximal `PAUSE` queue and `WAKE` priming. |
+| ***BRCA1* `5mC` Silenced** | `gram:a907112fec43dbe0` | `78` | `SLEEP:60`, `WAKE:13`, `KILL:4`, `INTERRUPT:1` | `NOT`, `NAND`, `OR`, `XOR` | Epigenetic methylation flips the circuit to `60` `SLEEP` (`NOT_GATE`) locks and erases the `PAUSE` state. |
