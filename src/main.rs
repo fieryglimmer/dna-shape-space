@@ -1,7 +1,15 @@
 use dna_shape_space::{
-    catalog::run_catalog_benchmarks, compute_shape_tensor, diagnose_letter_fallacy,
-    topology::analyze_sequence_supercoiling,
+    attest_shape_tensor_c2pa, catalog::run_catalog_benchmarks, compute_shape_tensor,
+    diagnose_letter_fallacy, topology::analyze_sequence_supercoiling,
 };
+
+fn read_fasta_seq(path: &str) -> String {
+    let raw = std::fs::read_to_string(path).expect("failed to read FASTA file");
+    raw.lines()
+        .filter(|l| !l.trim_start().starts_with('>'))
+        .collect::<Vec<_>>()
+        .join("")
+}
 
 fn main() {
     let args: Vec<String> = std::env::args().collect();
@@ -56,6 +64,48 @@ fn main() {
             let state = analyze_sequence_supercoiling(seq, dlk).expect("valid sequence");
             println!("{}", serde_json::to_string_pretty(&state).unwrap());
         }
+        Some("--fasta") => {
+            let path = args.get(2).expect("missing FASTA path");
+            let dlk = args
+                .get(3)
+                .and_then(|v| v.parse::<f64>().ok())
+                .unwrap_or(-0.85);
+            let seq = read_fasta_seq(path);
+            let tensor = compute_shape_tensor(&seq).expect("valid FASTA sequence");
+            let topo = analyze_sequence_supercoiling(&seq, dlk).expect("valid sequence");
+            println!(
+                "FASTA: {} | Length: {} bp | Fingerprint: {}",
+                path, tensor.length_bp, tensor.shape_fingerprint
+            );
+            println!("{}", serde_json::to_string_pretty(&topo).unwrap());
+        }
+        Some("--export-c2pa") => {
+            let fasta_path = args.get(2).expect("missing FASTA path");
+            let out_path = args.get(3).expect("missing output JSON path");
+            let seq = read_fasta_seq(fasta_path);
+            let tensor = compute_shape_tensor(&seq).expect("valid FASTA sequence");
+            let sk_hex = "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20";
+            let (manifest, pk_sec1) = attest_shape_tensor_c2pa(
+                &tensor,
+                "did:web:suitemark.org:research",
+                "grch38-promoter-shape-space",
+                sk_hex,
+            )
+            .expect("signing succeeded");
+            assert!(c2pa_project_core::c2pa::verify_signature(
+                &manifest, &pk_sec1
+            ));
+            let bundle = serde_json::json!({
+                "shape_fingerprint": tensor.shape_fingerprint,
+                "length_bp": tensor.length_bp,
+                "public_key_sec1_hex": hex::encode(pk_sec1),
+                "c2pa_manifest": manifest,
+                "steps": tensor.steps,
+            });
+            std::fs::write(out_path, serde_json::to_string_pretty(&bundle).unwrap())
+                .expect("write JSON");
+            println!("Exported verified C2PA shape-space dataset to {}", out_path);
+        }
         Some("--catalog") => {
             for c in run_catalog_benchmarks().expect("catalog benchmarks") {
                 println!(
@@ -67,9 +117,7 @@ fn main() {
             }
         }
         _ => {
-            println!(
-                "Usage: cargo run -- [--compare SEQ_A SEQ_B | --topology SEQ DELTA_LK | --catalog]"
-            );
+            println!("Usage: cargo run -- [--compare A B | --topology SEQ DLK | --fasta PATH DLK | --export-c2pa FASTA OUT_JSON | --catalog]");
         }
     }
 }
