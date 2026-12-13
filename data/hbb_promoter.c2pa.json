@@ -1,25 +1,20 @@
 {
   "c2pa_manifest": {
     "assertion": {
-      "ai_generated_lines": 0,
-      "commit_sha": "genome:1f80165eeed1c162a84dccb0872be1ec",
-      "compute_cost_micros": 0,
-      "generation_seed": null,
-      "human_initiator_did": "did:web:suitemark.org:research",
-      "model_id": "dna-shape-space-v0.1.0",
-      "model_version": "0.1.0",
-      "project_id": "grch38-promoter-shape-space",
+      "generator": "dna-shape-space/0.1.0",
+      "length_bp": 141,
+      "researcher_did": "did:web:dna-shape-space.org:research",
+      "shape_fingerprint": "genome:1f80165eeed1c162a84dccb0872be1ec",
+      "study_id": "grch38-promoter",
       "timestamp_utc": "2026-12-12T00:00:00Z",
-      "total_committed_lines": 141,
-      "training_mining_policy": "notAllowed",
-      "tree_sha256": "1f80165eeed1c162a84dccb0872be1ec"
+      "training_mining_policy": "notAllowed"
     },
-    "claim_generator": "dna-shape-space/0.1.0",
     "signature": {
       "alg": "ES256",
       "key_id": "dna-shape-key-1",
-      "value": "W8Ldh0pzgclpIimzFdJbPKdXVyDTw5QhuzuYloeFKHn4k+B9KcHN17p1Mhf95oG+hrcU/xGd176dTu75DNyAOQ=="
-    }
+      "value": "61NikUfd913W2KOmAL81EajtBC5cAIhERYg64fCRLedRv0zba/5VIikNqWSBXOrEdF7wlkZf0wbcxKBDPTUk4A=="
+    },
+    "standard": "org.dna-shape-space.provenance/v1.0"
   },
   "length_bp": 141,
   "public_key_sec1_hex": "04515c3d6eb9e396b904d3feca7f54fdcd0cc1e997bf375dca515ad0a6c3b4035f4536be3a50f318fbf9a5475902a221502bef0d57e08c53b2cc0a56f17d9f9354",

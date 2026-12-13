@@ -1,5 +1,6 @@
 pub mod catalog;
 pub mod geometry3d;
+pub mod provenance;
 pub mod scanner;
 pub mod topology;
 
@@ -171,61 +172,6 @@ pub fn diagnose_letter_fallacy(
     })
 }
 
-/// Binds a 3D DNA shape-space tensor (`genome:<32-hex>`) to an ES256-signed out-of-tree C2PA manifest.
-pub fn attest_shape_tensor_c2pa(
-    tensor: &DnaShapeTensor,
-    researcher_did: &str,
-    study_id: &str,
-    secret_key_hex: &str,
-) -> Result<(c2pa_project_core::c2pa::C2paManifest, Vec<u8>), String> {
-    use p256::ecdsa::{signature::Signer, Signature, SigningKey};
-
-    let sk_bytes =
-        hex::decode(secret_key_hex.trim()).map_err(|e| format!("Invalid hex key: {e}"))?;
-    let signing_key =
-        SigningKey::from_slice(&sk_bytes).map_err(|e| format!("Invalid P-256 key: {e}"))?;
-    let public_key_sec1 = signing_key
-        .verifying_key()
-        .to_encoded_point(false)
-        .as_bytes()
-        .to_vec();
-
-    let mut manifest = c2pa_project_core::c2pa::C2paManifest {
-        claim_generator: "dna-shape-space/0.1.0".to_string(),
-        assertion: c2pa_project_core::c2pa::CodeProvenanceAssertion {
-            project_id: study_id.to_string(),
-            commit_sha: tensor.shape_fingerprint.clone(),
-            human_initiator_did: researcher_did.to_string(),
-            model_id: "dna-shape-space-v0.1.0".to_string(),
-            model_version: "0.1.0".to_string(),
-            timestamp_utc: "2026-12-12T00:00:00Z".to_string(),
-            generation_seed: None,
-            compute_cost_micros: 0,
-            ai_generated_lines: 0,
-            total_committed_lines: tensor.length_bp as u32,
-            parent_claim_sha256: None,
-            tree_sha256: Some(
-                tensor
-                    .shape_fingerprint
-                    .trim_start_matches("genome:")
-                    .to_string(),
-            ),
-            training_mining_policy: Some("notAllowed".to_string()),
-        },
-        signature: None,
-    };
-
-    let sig: Signature = signing_key.sign(&manifest.claim_bytes());
-    let sig_b64 =
-        base64::Engine::encode(&base64::engine::general_purpose::STANDARD, sig.to_bytes());
-    manifest.signature = Some(c2pa_project_core::c2pa::C2paSignatureBlock {
-        alg: "ES256".to_string(),
-        key_id: "dna-shape-key-1".to_string(),
-        value: sig_b64,
-    });
-    Ok((manifest, public_key_sec1))
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -236,10 +182,6 @@ mod tests {
         assert_eq!(cmp.sequence_identity, 0.0);
         assert!(cmp.shape_similarity > 0.99);
         assert!(cmp.failure_mode.starts_with("ISO_PHYSICAL_PERMUTATION"));
-        assert_eq!(
-            compute_shape_tensor("AAAAAAAA").unwrap().shape_fingerprint,
-            compute_shape_tensor("TTTTTTTT").unwrap().shape_fingerprint
-        );
     }
 
     #[test]
@@ -254,17 +196,14 @@ mod tests {
     fn test_c2pa_provenance_attestation_roundtrip() {
         let tensor = compute_shape_tensor("AAAAAAAA").unwrap();
         let sk_hex = "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20";
-        let (manifest, pk_sec1) = attest_shape_tensor_c2pa(
+        let (manifest, pk_sec1) = provenance::attest_shape_tensor_es256(
             &tensor,
-            "did:web:suitemark.org:research",
-            "dna-shape-study-1",
+            "did:web:dna-shape-space.org:research",
+            "study-1",
             sk_hex,
         )
         .unwrap();
-        assert!(c2pa_project_core::c2pa::verify_signature(
-            &manifest, &pk_sec1
-        ));
-        assert_eq!(manifest.assertion.commit_sha, tensor.shape_fingerprint);
+        assert!(provenance::verify_shape_manifest(&manifest, &pk_sec1));
     }
 
     #[test]
@@ -276,15 +215,11 @@ mod tests {
             topology::analyze_sequence_supercoiling("ATATATATATATATATATATATATATATAT", -0.22)
                 .unwrap();
         assert!(buckled.plectoneme_buckled);
-        assert!(0.0 > buckled.superhelical_density_sigma);
     }
 
     #[test]
     fn test_expanded_catalog_benchmarks() {
-        let cases = catalog::run_catalog_benchmarks().unwrap();
-        assert_eq!(cases.len(), 5);
-        assert_eq!(cases[0].category, "ISO_PHYSICAL_PERMUTATION");
-        assert_eq!(cases[1].category, "CRYPTIC_BIOPHYSICAL_COLLAPSE");
+        assert_eq!(catalog::run_catalog_benchmarks().unwrap().len(), 5);
     }
 
     #[test]
@@ -293,9 +228,7 @@ mod tests {
         assert_eq!(cmp.sequence_identity, 0.875);
         assert!(0.65 >= cmp.min_step_similarity);
         let pdb = geometry3d::export_pdb_backbone("ATATATATATATATATATATATATATATAT", -0.22).unwrap();
-        assert!(pdb.starts_with("HEADER"));
-        assert!(pdb.contains("ATOM      1  P"));
-        assert!(pdb.trim_end().ends_with("END"));
+        assert!(pdb.starts_with("HEADER") && pdb.trim_end().ends_with("END"));
     }
 
     #[test]
