@@ -1,2 +1,14 @@
-﻿Usage: cargo run -- [--compare A B | --compare-fasta FA FB | --topology SEQ DLK | --batch-scan FA W S DLK | --export-pdb FA PDB DLK | --export-attestation FA JSON | --verify-attestation JSON | --catalog]
+﻿{
+  "grammar_id": "gram:eaa93bd9aefae073",
+  "length_bp": 141,
+  "dense_tensor_floats": 846,
+  "sparse_check_spots": 25,
+  "compression_ratio": 0.9704,
+  "wake_redundancy_m": 21,
+  "silencing_resilience_p10": 1.0000000000000012e-21,
+  "max_single_point_fragility": 1.0,
+  "critical_5mc_threshold_rho_c": 1.0,
+  "phase_state": "CONDUCTING_PHASE (WAKE / OR_GATE active)",
+  "burst_regime": "BASAL_GATED (Standard initiation)"
+}
 

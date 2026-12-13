@@ -1,0 +1,14 @@
+﻿{
+  "grammar_id": "gram:d375f08877987e15",
+  "length_bp": 151,
+  "dense_tensor_floats": 906,
+  "sparse_check_spots": 18,
+  "compression_ratio": 0.9801,
+  "wake_redundancy_m": 17,
+  "silencing_resilience_p10": 1.000000000000001e-17,
+  "max_single_point_fragility": 0.0588,
+  "critical_5mc_threshold_rho_c": 1.0,
+  "phase_state": "CONDUCTING_PHASE (WAKE / OR_GATE active)",
+  "burst_regime": "BASAL_GATED (Standard initiation)"
+}
+

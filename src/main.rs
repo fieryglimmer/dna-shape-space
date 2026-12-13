@@ -88,7 +88,13 @@ Some("--grammar-scan") => {
                 );
             }
         }
-Some("--opcodes") => {
+Some("--analyze-circuit") => {
+            let arg = args.get(2).expect("FASTA path or DNA sequence");
+            let dlk = args.get(3).and_then(|v| v.parse::<f64>().ok()).unwrap_or(-0.85);
+            let seq = if std::path::Path::new(arg).exists() { read_fasta_seq(arg) } else { arg.clone() };
+            println!("{}", serde_json::to_string_pretty(&analyze_circuit_math(&seq, dlk).expect("valid sequence")).unwrap());
+        }
+        Some("--opcodes") => {
             let arg = args.get(2).expect("FASTA path or DNA sequence");
             let dlk = args.get(3).and_then(|v| v.parse::<f64>().ok()).unwrap_or(-0.85);
             let seq = if std::path::Path::new(arg).exists() { read_fasta_seq(arg) } else { arg.clone() };
