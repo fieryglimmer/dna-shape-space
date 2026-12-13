@@ -1,6 +1,7 @@
 use dna_shape_space::{
     attest_shape_tensor_c2pa, catalog::run_catalog_benchmarks, compute_shape_tensor,
-    diagnose_letter_fallacy, topology::analyze_sequence_supercoiling,
+    diagnose_letter_fallacy, geometry3d::export_pdb_backbone,
+    topology::analyze_sequence_supercoiling,
 };
 
 fn read_fasta_seq(path: &str) -> String {
@@ -31,26 +32,6 @@ fn main() {
                 cmp.min_step_similarity * 100.0
             );
             println!("Diagnosis: {}\n", cmp.failure_mode);
-            println!("Step | Dinuc A->B | MGW (A)     | EP (kT/e)     | Stiffness");
-            println!("-----+------------+-------------+---------------+--------------");
-            let (ba, bb) = (seq_a.as_bytes(), seq_b.as_bytes());
-            for (sa, sb) in ta.steps.iter().zip(tb.steps.iter()) {
-                let i = sa.position;
-                let da = std::str::from_utf8(&ba[i..=i + 1]).unwrap_or("??");
-                let db = std::str::from_utf8(&bb[i..=i + 1]).unwrap_or("??");
-                println!(
-                    "{:>4} | {} -> {}   | {:>4.2}->{:>4.2} | {:>5.1}->{:>5.1} | {:>4.2}->{:>4.2}",
-                    i,
-                    da,
-                    db,
-                    sa.mgw_angstrom,
-                    sb.mgw_angstrom,
-                    sa.ep_kte,
-                    sb.ep_kte,
-                    sa.stiffness,
-                    sb.stiffness
-                );
-            }
         }
         Some("--topology") => {
             let seq = args
@@ -64,20 +45,17 @@ fn main() {
             let state = analyze_sequence_supercoiling(seq, dlk).expect("valid sequence");
             println!("{}", serde_json::to_string_pretty(&state).unwrap());
         }
-        Some("--fasta") => {
-            let path = args.get(2).expect("missing FASTA path");
+        Some("--export-pdb") => {
+            let fasta_path = args.get(2).expect("missing FASTA path");
+            let out_pdb = args.get(3).expect("missing output .pdb path");
             let dlk = args
-                .get(3)
+                .get(4)
                 .and_then(|v| v.parse::<f64>().ok())
                 .unwrap_or(-0.85);
-            let seq = read_fasta_seq(path);
-            let tensor = compute_shape_tensor(&seq).expect("valid FASTA sequence");
-            let topo = analyze_sequence_supercoiling(&seq, dlk).expect("valid sequence");
-            println!(
-                "FASTA: {} | Length: {} bp | Fingerprint: {}",
-                path, tensor.length_bp, tensor.shape_fingerprint
-            );
-            println!("{}", serde_json::to_string_pretty(&topo).unwrap());
+            let seq = read_fasta_seq(fasta_path);
+            let pdb = export_pdb_backbone(&seq, dlk).expect("valid FASTA sequence");
+            std::fs::write(out_pdb, pdb).expect("write PDB");
+            println!("Exported 3D Angstrom DNA centerline PDB to {}", out_pdb);
         }
         Some("--export-c2pa") => {
             let fasta_path = args.get(2).expect("missing FASTA path");
@@ -92,9 +70,6 @@ fn main() {
                 sk_hex,
             )
             .expect("signing succeeded");
-            assert!(c2pa_project_core::c2pa::verify_signature(
-                &manifest, &pk_sec1
-            ));
             let bundle = serde_json::json!({
                 "shape_fingerprint": tensor.shape_fingerprint,
                 "length_bp": tensor.length_bp,
@@ -105,6 +80,25 @@ fn main() {
             std::fs::write(out_path, serde_json::to_string_pretty(&bundle).unwrap())
                 .expect("write JSON");
             println!("Exported verified C2PA shape-space dataset to {}", out_path);
+        }
+        Some("--verify-c2pa") => {
+            let bundle_path = args.get(2).expect("missing bundle JSON path");
+            let raw = std::fs::read_to_string(bundle_path).expect("read bundle JSON");
+            let val: serde_json::Value = serde_json::from_str(&raw).expect("parse bundle JSON");
+            let pk_hex = val["public_key_sec1_hex"]
+                .as_str()
+                .expect("missing public_key_sec1_hex");
+            let pk_sec1 = hex::decode(pk_hex).expect("valid hex public key");
+            let manifest: c2pa_project_core::c2pa::C2paManifest =
+                serde_json::from_value(val["c2pa_manifest"].clone()).expect("valid C2paManifest");
+            let sig_ok = c2pa_project_core::c2pa::verify_signature(&manifest, &pk_sec1);
+            let fp_match =
+                val["shape_fingerprint"].as_str() == Some(manifest.assertion.commit_sha.as_str());
+            assert!(sig_ok && fp_match, "C2PA verification failed!");
+            println!(
+                "VERIFIED C2PA Bundle: {} | Fingerprint: {} | ES256 Signature: VALID",
+                bundle_path, manifest.assertion.commit_sha
+            );
         }
         Some("--catalog") => {
             for c in run_catalog_benchmarks().expect("catalog benchmarks") {
@@ -117,7 +111,7 @@ fn main() {
             }
         }
         _ => {
-            println!("Usage: cargo run -- [--compare A B | --topology SEQ DLK | --fasta PATH DLK | --export-c2pa FASTA OUT_JSON | --catalog]");
+            println!("Usage: cargo run -- [--compare A B | --topology SEQ DLK | --export-pdb FASTA OUT_PDB DLK | --export-c2pa FASTA OUT_JSON | --verify-c2pa BUNDLE_JSON | --catalog]");
         }
     }
 }

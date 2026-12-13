@@ -1,4 +1,5 @@
 pub mod catalog;
+pub mod geometry3d;
 pub mod topology;
 
 use serde::{Deserialize, Serialize};
@@ -275,8 +276,19 @@ mod tests {
     #[test]
     fn test_expanded_catalog_benchmarks() {
         let cases = catalog::run_catalog_benchmarks().unwrap();
-        assert_eq!(cases.len(), 4);
+        assert_eq!(cases.len(), 5);
         assert_eq!(cases[0].category, "ISO_PHYSICAL_PERMUTATION");
         assert_eq!(cases[1].category, "CRYPTIC_BIOPHYSICAL_COLLAPSE");
+    }
+
+    #[test]
+    fn test_3d_centerline_and_5mc_epigenetics() {
+        let cmp = diagnose_letter_fallacy("AAACGAAA", "AAAMGAAA").unwrap();
+        assert_eq!(cmp.sequence_identity, 0.875);
+        assert!(0.65 >= cmp.min_step_similarity);
+        let pdb = geometry3d::export_pdb_backbone("ATATATATATATATATATATATATATATAT", -0.22).unwrap();
+        assert!(pdb.starts_with("HEADER"));
+        assert!(pdb.contains("ATOM      1  P"));
+        assert!(pdb.trim_end().ends_with("END"));
     }
 }

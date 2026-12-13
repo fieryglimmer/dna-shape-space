@@ -30,6 +30,7 @@ pub fn run_catalog_benchmarks() -> Result<Vec<FailureBenchmarkCase>, String> {
         ("CAT-002", "CRYPTIC_BIOPHYSICAL_COLLAPSE", "Central CG insertion in A-tract: 75% 1D identity preserved, local stiffness & EP rupture at CG hinge.", "JASPAR MA0077.1 / DNAshape benchmark", "AAAAAAAA", "AAACGAAA"),
         ("CAT-003", "TATA_BOX_HINGE_ANOMALY", "Canonical TATA-box (TATAAAAG) vs GC variant (TGCAAAAG): TA step provides low stiffness (0.25) for TBP 80-deg kink.", "RCSB PDB 1TGH / JASPAR MA0108.3", "TATAAAAG", "TGCAAAAG"),
         ("CAT-004", "A_TRACT_PHASING_CURVATURE", "10.5-bp phased A-tracts vs out-of-phase A-tracts: identical base composition, opposite macroscopic bending.", "Koo, Wu & Crothers Nature 1986", "AAAAACCCCCAAAAACCCCC", "AAAAACCCCAAAAACCCCCC"),
+        ("CAT-005", "CPG_METHYLATION_STIFFENING", "Unmethylated CpG (AAACGAAA) vs 5-methylcytosine (AAAMGAAA): identical Watson-Crick pairing, yet 5mC stiffens duplex (0.32->0.78) and narrows MGW.", "Lazarovici et al. PNAS 2013 / DeepDNAshape", "AAACGAAA", "AAAMGAAA"),
     ];
     let mut out = Vec::with_capacity(specs.len());
     for (id, cat, ctx, src, sa, sb) in specs {
