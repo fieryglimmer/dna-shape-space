@@ -1,0 +1,13 @@
+﻿{
+  "length_bp": 151,
+  "fingerprint_2mer": "genome:83841015ee7fb6241dd09a691155668d",
+  "fingerprint_5mer": "genome5m:624f679e70088073634066d2627ea4ba",
+  "mgw_pearson_r": 0.9642443299458858,
+  "ep_pearson_r": 0.9491159612907927,
+  "stiffness_pearson_r": 0.9843934261996017,
+  "mgw_rmse_angstrom": 0.24902074880084488,
+  "max_contextual_shift_step": 14,
+  "max_contextual_shift_delta": 0.4600000000000004,
+  "hypothesis_regime": "LOCAL_STACKING_CONCORDANT (2-mer physics and 5-mer syntax tightly coupled; incidental local geometry)"
+}
+
