@@ -1,3 +1,6 @@
+pub mod catalog;
+pub mod topology;
+
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 
@@ -255,5 +258,25 @@ mod tests {
             &manifest, &pk_sec1
         ));
         assert_eq!(manifest.assertion.commit_sha, tensor.shape_fingerprint);
+    }
+
+    #[test]
+    fn test_supercoiling_plectoneme_buckling() {
+        let relaxed =
+            topology::analyze_sequence_supercoiling("ATATATATATATATATATATATATATATAT", 0.0).unwrap();
+        assert!(!relaxed.plectoneme_buckled);
+        let buckled =
+            topology::analyze_sequence_supercoiling("ATATATATATATATATATATATATATATAT", -0.22)
+                .unwrap();
+        assert!(buckled.plectoneme_buckled);
+        assert!(0.0 > buckled.superhelical_density_sigma);
+    }
+
+    #[test]
+    fn test_expanded_catalog_benchmarks() {
+        let cases = catalog::run_catalog_benchmarks().unwrap();
+        assert_eq!(cases.len(), 4);
+        assert_eq!(cases[0].category, "ISO_PHYSICAL_PERMUTATION");
+        assert_eq!(cases[1].category, "CRYPTIC_BIOPHYSICAL_COLLAPSE");
     }
 }
