@@ -1,5 +1,6 @@
 pub mod catalog;
 pub mod geometry3d;
+pub mod scanner;
 pub mod topology;
 
 use serde::{Deserialize, Serialize};
@@ -295,5 +296,13 @@ mod tests {
         assert!(pdb.starts_with("HEADER"));
         assert!(pdb.contains("ATOM      1  P"));
         assert!(pdb.trim_end().ends_with("END"));
+    }
+
+    #[test]
+    fn test_sliding_window_genomic_scanner() {
+        let seq = "ATATATATATATATATATATATATATATATGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG";
+        let wins = scanner::scan_genomic_windows(seq, 24, 12, -0.22).unwrap();
+        assert_eq!(wins.len(), 4);
+        assert!(wins[0].plectoneme_buckled);
     }
 }

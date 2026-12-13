@@ -1,6 +1,6 @@
 use dna_shape_space::{
     attest_shape_tensor_c2pa, catalog::run_catalog_benchmarks, compute_shape_tensor,
-    diagnose_letter_fallacy, geometry3d::export_pdb_backbone,
+    diagnose_letter_fallacy, geometry3d::export_pdb_backbone, scanner::scan_genomic_windows,
     topology::analyze_sequence_supercoiling,
 };
 
@@ -50,6 +50,18 @@ Some("--export-pdb") => {
             let m: c2pa_project_core::c2pa::C2paManifest = serde_json::from_value(val["c2pa_manifest"].clone()).unwrap();
             assert!(c2pa_project_core::c2pa::verify_signature(&m, &pk));
             println!("VERIFIED C2PA Bundle: {} | Fingerprint: {} | ES256: VALID", path, m.assertion.commit_sha);
+        }
+Some("--batch-scan") => {
+            let seq = read_fasta_seq(args.get(2).expect("FASTA path"));
+            let win = args.get(3).and_then(|v| v.parse::<usize>().ok()).unwrap_or(30);
+            let step = args.get(4).and_then(|v| v.parse::<usize>().ok()).unwrap_or(15);
+            let dlk = args.get(5).and_then(|v| v.parse::<f64>().ok()).unwrap_or(-0.22);
+            for w in scan_genomic_windows(&seq, win, step, dlk).unwrap() {
+                println!(
+                    "[{:>4}..{:>4}] MGW={:.2}A EP={:.1}kT/e Stiff={:.2} Torque={:.1}pN*nm | {}",
+                    w.start_bp, w.end_bp, w.mean_mgw_angstrom, w.mean_ep_kte, w.mean_stiffness, w.torsional_stress_pn_nm, w.hotspot_flag
+                );
+            }
         }
         Some("--catalog") => {
             for c in run_catalog_benchmarks().unwrap() {
