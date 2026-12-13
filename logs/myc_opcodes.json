@@ -1,0 +1,364 @@
+﻿{
+  "grammar_id": "gram:45a75b270a706a52",
+  "length_bp": 151,
+  "check_spots": [
+    {
+      "step_index": 8,
+      "motif_window": "CCGCC",
+      "opcode": "WAKE",
+      "boolean_gate": "OR_GATE",
+      "trigger_rule": "Non-local flanking grammar override primes chromatin competence"
+    },
+    {
+      "step_index": 11,
+      "motif_window": "CCCAC",
+      "opcode": "WAKE",
+      "boolean_gate": "OR_GATE",
+      "trigger_rule": "Non-local flanking grammar override primes chromatin competence"
+    },
+    {
+      "step_index": 12,
+      "motif_window": "CCACC",
+      "opcode": "WAKE",
+      "boolean_gate": "OR_GATE",
+      "trigger_rule": "Non-local flanking grammar override primes chromatin competence"
+    },
+    {
+      "step_index": 15,
+      "motif_window": "CCGGC",
+      "opcode": "WAKE",
+      "boolean_gate": "OR_GATE",
+      "trigger_rule": "Non-local flanking grammar override primes chromatin competence"
+    },
+    {
+      "step_index": 16,
+      "motif_window": "CGGCC",
+      "opcode": "WAKE",
+      "boolean_gate": "OR_GATE",
+      "trigger_rule": "Non-local flanking grammar override primes chromatin competence"
+    },
+    {
+      "step_index": 22,
+      "motif_window": "TATAAT",
+      "opcode": "OPERATE",
+      "boolean_gate": "AND_GATE",
+      "trigger_rule": "Core TBP/TFIID initiation hinge; requires co-factor coincidence"
+    },
+    {
+      "step_index": 22,
+      "motif_window": "TTTAT",
+      "opcode": "WAKE",
+      "boolean_gate": "OR_GATE",
+      "trigger_rule": "Non-local flanking grammar override primes chromatin competence"
+    },
+    {
+      "step_index": 23,
+      "motif_window": "TTATA",
+      "opcode": "WAKE",
+      "boolean_gate": "OR_GATE",
+      "trigger_rule": "Non-local flanking grammar override primes chromatin competence"
+    },
+    {
+      "step_index": 24,
+      "motif_window": "TAATGC",
+      "opcode": "KILL",
+      "boolean_gate": "NAND_GATE",
+      "trigger_rule": "Abrupt flexible hinge rupture inside rigid tract aborts read-through"
+    },
+    {
+      "step_index": 24,
+      "motif_window": "TATAA",
+      "opcode": "WAKE",
+      "boolean_gate": "OR_GATE",
+      "trigger_rule": "Non-local flanking grammar override primes chromatin competence"
+    },
+    {
+      "step_index": 30,
+      "motif_window": "GCGAG",
+      "opcode": "WAKE",
+      "boolean_gate": "OR_GATE",
+      "trigger_rule": "Non-local flanking grammar override primes chromatin competence"
+    },
+    {
+      "step_index": 31,
+      "motif_window": "CGAGG",
+      "opcode": "WAKE",
+      "boolean_gate": "OR_GATE",
+      "trigger_rule": "Non-local flanking grammar override primes chromatin competence"
+    },
+    {
+      "step_index": 40,
+      "motif_window": "GGACG",
+      "opcode": "WAKE",
+      "boolean_gate": "OR_GATE",
+      "trigger_rule": "Non-local flanking grammar override primes chromatin competence"
+    },
+    {
+      "step_index": 50,
+      "motif_window": "GGACC",
+      "opcode": "WAKE",
+      "boolean_gate": "OR_GATE",
+      "trigger_rule": "Non-local flanking grammar override primes chromatin competence"
+    },
+    {
+      "step_index": 53,
+      "motif_window": "CCCCC",
+      "opcode": "WAKE",
+      "boolean_gate": "OR_GATE",
+      "trigger_rule": "Non-local flanking grammar override primes chromatin competence"
+    },
+    {
+      "step_index": 56,
+      "motif_window": "CCGAG",
+      "opcode": "WAKE",
+      "boolean_gate": "OR_GATE",
+      "trigger_rule": "Non-local flanking grammar override primes chromatin competence"
+    },
+    {
+      "step_index": 68,
+      "motif_window": "GCTCG",
+      "opcode": "WAKE",
+      "boolean_gate": "OR_GATE",
+      "trigger_rule": "Non-local flanking grammar override primes chromatin competence"
+    },
+    {
+      "step_index": 71,
+      "motif_window": "CGCGG",
+      "opcode": "WAKE",
+      "boolean_gate": "OR_GATE",
+      "trigger_rule": "Non-local flanking grammar override primes chromatin competence"
+    },
+    {
+      "step_index": 72,
+      "motif_window": "GCGGC",
+      "opcode": "WAKE",
+      "boolean_gate": "OR_GATE",
+      "trigger_rule": "Non-local flanking grammar override primes chromatin competence"
+    },
+    {
+      "step_index": 73,
+      "motif_window": "CGGCC",
+      "opcode": "WAKE",
+      "boolean_gate": "OR_GATE",
+      "trigger_rule": "Non-local flanking grammar override primes chromatin competence"
+    },
+    {
+      "step_index": 74,
+      "motif_window": "GGCCG",
+      "opcode": "WAKE",
+      "boolean_gate": "OR_GATE",
+      "trigger_rule": "Non-local flanking grammar override primes chromatin competence"
+    },
+    {
+      "step_index": 75,
+      "motif_window": "GCCGC",
+      "opcode": "WAKE",
+      "boolean_gate": "OR_GATE",
+      "trigger_rule": "Non-local flanking grammar override primes chromatin competence"
+    },
+    {
+      "step_index": 75,
+      "motif_window": "CGCCAC",
+      "opcode": "INTERRUPT",
+      "boolean_gate": "XOR_GATE",
+      "trigger_rule": "Superhelical plectoneme circuit-breaker trips under torsional stress"
+    },
+    {
+      "step_index": 78,
+      "motif_window": "GCCAC",
+      "opcode": "WAKE",
+      "boolean_gate": "OR_GATE",
+      "trigger_rule": "Non-local flanking grammar override primes chromatin competence"
+    },
+    {
+      "step_index": 79,
+      "motif_window": "CCACC",
+      "opcode": "WAKE",
+      "boolean_gate": "OR_GATE",
+      "trigger_rule": "Non-local flanking grammar override primes chromatin competence"
+    },
+    {
+      "step_index": 82,
+      "motif_window": "CCGCC",
+      "opcode": "WAKE",
+      "boolean_gate": "OR_GATE",
+      "trigger_rule": "Non-local flanking grammar override primes chromatin competence"
+    },
+    {
+      "step_index": 83,
+      "motif_window": "CGCCG",
+      "opcode": "WAKE",
+      "boolean_gate": "OR_GATE",
+      "trigger_rule": "Non-local flanking grammar override primes chromatin competence"
+    },
+    {
+      "step_index": 84,
+      "motif_window": "GCCGG",
+      "opcode": "WAKE",
+      "boolean_gate": "OR_GATE",
+      "trigger_rule": "Non-local flanking grammar override primes chromatin competence"
+    },
+    {
+      "step_index": 85,
+      "motif_window": "CCGGG",
+      "opcode": "WAKE",
+      "boolean_gate": "OR_GATE",
+      "trigger_rule": "Non-local flanking grammar override primes chromatin competence"
+    },
+    {
+      "step_index": 86,
+      "motif_window": "CGGGC",
+      "opcode": "WAKE",
+      "boolean_gate": "OR_GATE",
+      "trigger_rule": "Non-local flanking grammar override primes chromatin competence"
+    },
+    {
+      "step_index": 87,
+      "motif_window": "GGGCC",
+      "opcode": "WAKE",
+      "boolean_gate": "OR_GATE",
+      "trigger_rule": "Non-local flanking grammar override primes chromatin competence"
+    },
+    {
+      "step_index": 88,
+      "motif_window": "GGCCC",
+      "opcode": "WAKE",
+      "boolean_gate": "OR_GATE",
+      "trigger_rule": "Non-local flanking grammar override primes chromatin competence"
+    },
+    {
+      "step_index": 89,
+      "motif_window": "GCCCC",
+      "opcode": "WAKE",
+      "boolean_gate": "OR_GATE",
+      "trigger_rule": "Non-local flanking grammar override primes chromatin competence"
+    },
+    {
+      "step_index": 90,
+      "motif_window": "CCCCG",
+      "opcode": "WAKE",
+      "boolean_gate": "OR_GATE",
+      "trigger_rule": "Non-local flanking grammar override primes chromatin competence"
+    },
+    {
+      "step_index": 91,
+      "motif_window": "CCCGG",
+      "opcode": "WAKE",
+      "boolean_gate": "OR_GATE",
+      "trigger_rule": "Non-local flanking grammar override primes chromatin competence"
+    },
+    {
+      "step_index": 92,
+      "motif_window": "CCGGC",
+      "opcode": "WAKE",
+      "boolean_gate": "OR_GATE",
+      "trigger_rule": "Non-local flanking grammar override primes chromatin competence"
+    },
+    {
+      "step_index": 93,
+      "motif_window": "CGGCC",
+      "opcode": "WAKE",
+      "boolean_gate": "OR_GATE",
+      "trigger_rule": "Non-local flanking grammar override primes chromatin competence"
+    },
+    {
+      "step_index": 96,
+      "motif_window": "CCGTC",
+      "opcode": "WAKE",
+      "boolean_gate": "OR_GATE",
+      "trigger_rule": "Non-local flanking grammar override primes chromatin competence"
+    },
+    {
+      "step_index": 97,
+      "motif_window": "CGTCC",
+      "opcode": "WAKE",
+      "boolean_gate": "OR_GATE",
+      "trigger_rule": "Non-local flanking grammar override primes chromatin competence"
+    },
+    {
+      "step_index": 100,
+      "motif_window": "CCCTG",
+      "opcode": "WAKE",
+      "boolean_gate": "OR_GATE",
+      "trigger_rule": "Non-local flanking grammar override primes chromatin competence"
+    },
+    {
+      "step_index": 101,
+      "motif_window": "CCTGG",
+      "opcode": "WAKE",
+      "boolean_gate": "OR_GATE",
+      "trigger_rule": "Non-local flanking grammar override primes chromatin competence"
+    },
+    {
+      "step_index": 104,
+      "motif_window": "GGCTC",
+      "opcode": "WAKE",
+      "boolean_gate": "OR_GATE",
+      "trigger_rule": "Non-local flanking grammar override primes chromatin competence"
+    },
+    {
+      "step_index": 105,
+      "motif_window": "GCTCC",
+      "opcode": "WAKE",
+      "boolean_gate": "OR_GATE",
+      "trigger_rule": "Non-local flanking grammar override primes chromatin competence"
+    },
+    {
+      "step_index": 109,
+      "motif_window": "CCCTC",
+      "opcode": "WAKE",
+      "boolean_gate": "OR_GATE",
+      "trigger_rule": "Non-local flanking grammar override primes chromatin competence"
+    },
+    {
+      "step_index": 113,
+      "motif_window": "CCTGC",
+      "opcode": "WAKE",
+      "boolean_gate": "OR_GATE",
+      "trigger_rule": "Non-local flanking grammar override primes chromatin competence"
+    },
+    {
+      "step_index": 116,
+      "motif_window": "GCCTC",
+      "opcode": "WAKE",
+      "boolean_gate": "OR_GATE",
+      "trigger_rule": "Non-local flanking grammar override primes chromatin competence"
+    },
+    {
+      "step_index": 127,
+      "motif_window": "GGCAG",
+      "opcode": "WAKE",
+      "boolean_gate": "OR_GATE",
+      "trigger_rule": "Non-local flanking grammar override primes chromatin competence"
+    },
+    {
+      "step_index": 128,
+      "motif_window": "GCAGG",
+      "opcode": "WAKE",
+      "boolean_gate": "OR_GATE",
+      "trigger_rule": "Non-local flanking grammar override primes chromatin competence"
+    },
+    {
+      "step_index": 144,
+      "motif_window": "GCTTG",
+      "opcode": "WAKE",
+      "boolean_gate": "OR_GATE",
+      "trigger_rule": "Non-local flanking grammar override primes chromatin competence"
+    },
+    {
+      "step_index": 148,
+      "motif_window": "GGCGG",
+      "opcode": "WAKE",
+      "boolean_gate": "OR_GATE",
+      "trigger_rule": "Non-local flanking grammar override primes chromatin competence"
+    }
+  ],
+  "active_gates": [
+    "AND_GATE",
+    "NAND_GATE",
+    "OR_GATE",
+    "XOR_GATE"
+  ],
+  "execution_summary": "50 check spots decoded (4 active Boolean gate types) -> gram:45a75b270a706a52"
+}
+
