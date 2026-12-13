@@ -36,5 +36,6 @@ cargo run -- --verify-attestation data/hbb_promoter.attest.json
 Open `viewer.html` in any browser to rotate 3D DNA trajectories, adjust superhelical linking number (`Delta_Lk`), or load/drop exported `.attest.json` and `.pdb` files directly onto the canvas.
 
 ## Research Paper & Experimental Logs
-- See [docs/PAPER_GRAMMAR_VS_INCIDENTAL_SHAPE.md](docs/PAPER_GRAMMAR_VS_INCIDENTAL_SHAPE.md) for the formal hypothesis framework and GRCh38 promoter results.
+- See [docs/FINDINGS_SUMMARY.md](docs/FINDINGS_SUMMARY.md) for a concise table of empirical findings across synthetic benchmarks and GRCh38 human promoters (*HBB*, *TP53*, *MYC*, *BRCA1*).
+- See [docs/PAPER_GRAMMAR_VS_INCIDENTAL_SHAPE.md](docs/PAPER_GRAMMAR_VS_INCIDENTAL_SHAPE.md) for the formal hypothesis framework and methodology.
 - Reproducible CLI run logs are archived under `logs/` locally and uploaded as workflow artifacts in GitHub Actions.
