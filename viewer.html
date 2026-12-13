@@ -22,7 +22,7 @@
     <option value="AAAAAAAAAAAA">Poly-dA Rigid A-Tract</option>
   </select>
   <label>&#916;Lk: <input id="dlk" type="range" min="-1.5" max="1.5" step="0.05" value="-0.85" /><span id="dlkVal">-0.85</span></label>
-  <button id="renderBtn">Simulate 3D Trajectory</button>
+  <button id="renderBtn">Simulate 3D Trajectory</button><input id="fileInput" type="file" accept=".json,.pdb" title="Load .attest.json or .pdb" />
 </header>
 <div id="metrics"></div>
 <canvas id="cv"></canvas>
@@ -94,6 +94,68 @@ window.onmousemove = e => { if (!dragging) return; rotY += (e.clientX - lastX)*0
 document.getElementById("renderBtn").onclick = simulate;
 document.getElementById("dlk").oninput = simulate;
 document.getElementById("preset").onchange = simulate;
+function loadBundleText(name, text) {
+  if (name.toLowerCase().endsWith(".pdb")) {
+    const loaded = [];
+    text.split(/\r?\n/).forEach(line => {
+      if (line.startsWith("ATOM")) {
+        loaded.push({
+          x: parseFloat(line.slice(30, 38)),
+          y: parseFloat(line.slice(38, 46)),
+          z: parseFloat(line.slice(46, 54)),
+          mgw: parseFloat(line.slice(60, 66)) || 5.0,
+          ep: -8.5
+        });
+      }
+    });
+    if (loaded.length > 1) {
+      const cx = loaded.reduce((a,p)=>a+p.x,0)/loaded.length, cy = loaded.reduce((a,p)=>a+p.y,0)/loaded.length, cz = loaded.reduce((a,p)=>a+p.z,0)/loaded.length;
+      loaded.forEach(p => { p.x -= cx; p.y -= cy; p.z -= cz; });
+      pts = loaded;
+      document.getElementById("metrics").innerHTML = `<span>Loaded PDB: <b>${name}</b></span><span>Atoms: <b>${pts.length}</b></span>`;
+      draw();
+    }
+    return;
+  }
+  const bundle = JSON.parse(text);
+  const steps = bundle.steps || [];
+  if (!steps.length) return;
+  const dlk = parseFloat(document.getElementById("dlk").value);
+  const n = steps.length, relTw = n / 10.5, sigma = dlk / relTw;
+  const meanStiff = steps.reduce((a, s) => a + s.stiffness, 0) / n;
+  const dTw = dlk * (0.38 - 0.14 * (meanStiff - 0.5)), dWr = dlk - dTw;
+  const buckled = Math.abs(sigma) >= 0.045 && (bundle.length_bp || n + 1) >= 20;
+  const wrRad = buckled ? 18.0 * Math.min(Math.abs(dWr), 2.5) : 3.5 * Math.abs(dWr);
+  pts = [{x:0, y:0, z:0, mgw:steps[0].mgw_angstrom, ep:steps[0].ep_kte}];
+  let x=0, y=0, z=0, yaw=0, pitch=0, rollAcc=0;
+  steps.forEach((s, idx) => {
+    rollAcc += s.helt_deg * Math.PI / 180;
+    const bend = s.roll_deg * Math.PI / 180 * 0.45;
+    pitch += bend * Math.cos(rollAcc); yaw += bend * Math.sin(rollAcc);
+    const ph = 2 * Math.PI * idx / n;
+    x += 3.38 * Math.sin(pitch) * Math.cos(yaw) - wrRad * Math.sin(ph) / n;
+    y += 3.38 * Math.sin(pitch) * Math.sin(yaw) + wrRad * Math.cos(ph) / n;
+    z += 3.38 * Math.cos(pitch);
+    pts.push({x, y, z, mgw:s.mgw_angstrom, ep:s.ep_kte});
+  });
+  const cx = pts.reduce((a,p)=>a+p.x,0)/pts.length, cy = pts.reduce((a,p)=>a+p.y,0)/pts.length, cz = pts.reduce((a,p)=>a+p.z,0)/pts.length;
+  pts.forEach(p => { p.x -= cx; p.y -= cy; p.z -= cz; });
+  const fp = bundle.shape_fingerprint || "unknown";
+  const alg = bundle.provenance_manifest?.signature?.alg || "NONE";
+  document.getElementById("metrics").innerHTML = `<span>Bundle: <b>${name}</b></span><span>Fingerprint: <b>${fp}</b></span><span>Attestation: <b>${alg}</b></span><span>Regime: <b>${buckled ? "PLECTONEME_BUCKLED" : "PRE_BUCKLING"}</b></span>`;
+  draw();
+}
+
+document.getElementById("fileInput").onchange = e => {
+  const f = e.target.files[0];
+  if (f) f.text().then(t => loadBundleText(f.name, t));
+};
+cv.ondragover = e => e.preventDefault();
+cv.ondrop = e => {
+  e.preventDefault();
+  const f = e.dataTransfer.files[0];
+  if (f) f.text().then(t => loadBundleText(f.name, t));
+};
 window.onresize = draw;
 simulate();
 </script>

@@ -11,7 +11,7 @@
 6. **Mechanical Bending/Twisting Stiffness (`[0, 1]`)**
 
 ## Architecture
-- `src/lib.rs`: 6-channel biophysical tensor computation (`compute_shape_tensor`), `genome:<32-hex>` structural fingerprinting, `diagnose_letter_fallacy`, and ES256 C2PA manifest attestation (`attest_shape_tensor_c2pa`).
+- `src/lib.rs` & `src/provenance.rs`: 6-channel biophysical tensor computation (`compute_shape_tensor`), `genome:<32-hex>` structural fingerprinting, `diagnose_letter_fallacy`, and standalone ES256 provenance attestation (`attest_shape_tensor_es256`).
 - `src/topology.rs`: Linking-number partitioning ($\Delta Lk = \Delta Tw + \Delta Wr$), superhelical density ($\sigma$), torsional stress ($\text{pN}\cdot\text{nm}$), and plectoneme buckling threshold analysis.
 - `src/geometry3d.rs`: 3D Cartesian centerline reconstruction (`x, y, z` Ångströms) and `.pdb` backbone export (`export_pdb_backbone`).
 - `src/catalog.rs`: Canonical **Catalog of 1D Sequence-Only Failures** (`CAT-001` through `CAT-005`).
@@ -28,3 +28,6 @@ cargo run -- --export-pdb data/human_hbb_promoter_grch38.fa data/hbb_promoter.pd
 cargo run -- --export-attestation data/human_hbb_promoter_grch38.fa data/hbb_promoter.attest.json
 cargo run -- --verify-attestation data/hbb_promoter.attest.json
 ```
+
+## Interactive 3D Viewer
+Open `viewer.html` in any browser to rotate 3D DNA trajectories, adjust superhelical linking number (`Delta_Lk`), or load/drop exported `.attest.json` and `.pdb` files directly onto the canvas.
