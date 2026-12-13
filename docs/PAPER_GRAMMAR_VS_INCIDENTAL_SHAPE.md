@@ -15,3 +15,7 @@ We present a dual-system biophysical framework in Rust (`dna-shape-space`) desig
 
 ## 3. Cryptographic Reproducibility
 All computed biophysical tensors are bound to deterministic `genome:<32-hex>` structural fingerprints and ES256 provenance manifests (`--export-attestation` / `--verify-attestation`).
+## 4. Operational Control Tape vs. Classical Epigenetics
+Classical epigenetics characterizes persistent chemical annotations (`5mC`, histone marks) stored on chromatin. In contrast, our **Check-Spot Control Architecture (`src/opcodes.rs`)** models DNA as an active instruction tape where discrete syntactic check spots act as runtime opcodes (`SLEEP`, `WAKE`, `OPERATE`, `PAUSE`, `INTERRUPT`, `KILL`, `DIE`) wired by combinatorial Boolean gates (`AND`, `OR`, `NOT`, `XOR`):
+- **Hardware vs. Flags:** Hardwired sequence check spots supply static opcodes (`OPERATE` hinges, `PAUSE` buffers, `KILL` roadblocks), `5mC` methylation acts as a mutable `SLEEP` (`NOT` gate) register flag, and superhelical torsion ($\Delta Lk$) supplies asynchronous `INTERRUPT` / `DIE` signaling.
+- **Content-Addressed Grammar (`gram:<16-hex>`):** Regulatory circuits are indexed by their ordered opcode/gate topology rather than legacy gene nicknames (`TP53`) or incidental helical-turn spacing.

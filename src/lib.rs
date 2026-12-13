@@ -1,6 +1,7 @@
 pub mod catalog;
 pub mod geometry3d;
 pub mod grammar_correlator;
+pub mod opcodes;
 pub mod provenance;
 pub mod scanner;
 pub mod topology;
@@ -249,5 +250,18 @@ mod tests {
         assert!(corr.fingerprint_5mer.starts_with("genome5m:"));
         let spots = grammar_correlator::scan_grammar_hotspots("GGGGCGAAAATTTTCCCC", 0.35).unwrap();
         assert!(!spots.is_empty());
+    }
+
+    #[test]
+    fn test_opcode_and_boolean_gate_decoder() {
+        let prog = opcodes::decode_control_tape("GGCTGGGCATAAAAGTCAGGGCAGAGCCATCTATTGCTTACATTTGCTTCTGACACAACTGTGTTCACTAGCAACCTCAAACAGACACCAT", -0.85).unwrap();
+        assert!(prog.grammar_id.starts_with("gram:"));
+        assert!(prog.check_spots.iter().any(|s| s.opcode == "OPERATE"));
+        assert!(prog.check_spots.iter().any(|s| s.opcode == "INTERRUPT"));
+        let asleep = opcodes::decode_control_tape("AAAMGAAAAAAMGAAA", 0.0).unwrap();
+        assert!(asleep
+            .check_spots
+            .iter()
+            .any(|s| s.opcode == "SLEEP" && s.boolean_gate == "NOT_GATE"));
     }
 }

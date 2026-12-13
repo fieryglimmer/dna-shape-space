@@ -26,3 +26,8 @@
 | *TP53* (chr17) | 151 bp | 0.9607 | 0.9426 | 0.9859 | 0.2163 Å | Step 31 (0.46 Å) |
 | *MYC* (chr8) | 151 bp | 0.9460 | 0.9152 | 0.9816 | 0.2956 Å | Step 144 (0.46 Å) |
 | *BRCA1* (chr17) | 151 bp | 0.9642 | 0.9491 | 0.9844 | 0.2490 Å | Step 14 (0.46 Å) |
+## 6. Project Milestones & Operational Control Tape Decoding
+- **M1 — 6-Channel Biophysical Tensor & Letter-Fallacy Catalog:** Quantified `0%` 1D vs `100%` 3D iso-physical permutations (`CAT-001`) and `99.29%` 1D vs `60.09%` local step rupture in beta-thalassemia `-28 A>G`.
+- **M2 — Macroscopic Supercoiling (`Lk = Tw + Wr`) & 3D Backbone Export:** Modeled plectoneme buckling regimes and `.pdb` / HTML5 Canvas trajectories (`viewer.html`).
+- **M3 — Dual-System `2-mer` vs `5-mer` Syntactic Correlator:** Demonstrated bulk promoter concordance (`r = 0.945–0.964`) interrupted by `0.46 A` non-local syntactic override check spots across *HBB*, *TP53*, *MYC*, and *BRCA1*.
+- **M4 — Operational Opcodes & Boolean Gate Architecture (`--opcodes`):** Replaced legacy gene-name and helical-turn indexing with content-addressed `gram:<16-hex>` opcode chains (`SLEEP`, `WAKE`, `OPERATE`, `PAUSE`, `INTERRUPT`, `KILL`, `DIE`).

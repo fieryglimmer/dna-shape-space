@@ -3,6 +3,7 @@ use dna_shape_space::{
     compute_shape_tensor, diagnose_letter_fallacy,
     geometry3d::export_pdb_backbone,
     grammar_correlator::{correlate_2mer_vs_5mer, scan_grammar_hotspots},
+    opcodes::decode_control_tape,
     provenance::{attest_shape_tensor_es256, verify_shape_manifest, ShapeProvenanceManifest},
     scanner::scan_genomic_windows,
     topology::analyze_sequence_supercoiling,
@@ -85,6 +86,13 @@ Some("--grammar-scan") => {
                     g.step_index, g.pentamer_window, g.mgw_2mer_angstrom, g.mgw_5mer_angstrom, g.delta_mgw_angstrom, g.delta_ep_kte, g.classification
                 );
             }
+        }
+Some("--opcodes") => {
+            let arg = args.get(2).expect("FASTA path or DNA sequence");
+            let dlk = args.get(3).and_then(|v| v.parse::<f64>().ok()).unwrap_or(-0.85);
+            let seq = if std::path::Path::new(arg).exists() { read_fasta_seq(arg) } else { arg.clone() };
+            let prog = decode_control_tape(&seq, dlk).expect("valid sequence");
+            println!("{}", serde_json::to_string_pretty(&prog).unwrap());
         }
         Some("--catalog") => {
             for c in run_catalog_benchmarks().unwrap() {

@@ -1,0 +1,138 @@
+﻿{
+  "grammar_id": "gram:d375f08877987e15",
+  "length_bp": 151,
+  "check_spots": [
+    {
+      "step_index": 31,
+      "motif_window": "GCCAG",
+      "opcode": "WAKE",
+      "boolean_gate": "OR_GATE",
+      "trigger_rule": "Non-local flanking grammar override primes chromatin competence"
+    },
+    {
+      "step_index": 35,
+      "motif_window": "GGAGC",
+      "opcode": "WAKE",
+      "boolean_gate": "OR_GATE",
+      "trigger_rule": "Non-local flanking grammar override primes chromatin competence"
+    },
+    {
+      "step_index": 38,
+      "motif_window": "GCCTC",
+      "opcode": "WAKE",
+      "boolean_gate": "OR_GATE",
+      "trigger_rule": "Non-local flanking grammar override primes chromatin competence"
+    },
+    {
+      "step_index": 39,
+      "motif_window": "CCTCG",
+      "opcode": "WAKE",
+      "boolean_gate": "OR_GATE",
+      "trigger_rule": "Non-local flanking grammar override primes chromatin competence"
+    },
+    {
+      "step_index": 42,
+      "motif_window": "CGCAG",
+      "opcode": "WAKE",
+      "boolean_gate": "OR_GATE",
+      "trigger_rule": "Non-local flanking grammar override primes chromatin competence"
+    },
+    {
+      "step_index": 43,
+      "motif_window": "GCAGG",
+      "opcode": "WAKE",
+      "boolean_gate": "OR_GATE",
+      "trigger_rule": "Non-local flanking grammar override primes chromatin competence"
+    },
+    {
+      "step_index": 70,
+      "motif_window": "CCCTC",
+      "opcode": "WAKE",
+      "boolean_gate": "OR_GATE",
+      "trigger_rule": "Non-local flanking grammar override primes chromatin competence"
+    },
+    {
+      "step_index": 71,
+      "motif_window": "CCTCC",
+      "opcode": "WAKE",
+      "boolean_gate": "OR_GATE",
+      "trigger_rule": "Non-local flanking grammar override primes chromatin competence"
+    },
+    {
+      "step_index": 75,
+      "motif_window": "ATGTGC",
+      "opcode": "DIE",
+      "boolean_gate": "XOR_GATE",
+      "trigger_rule": "Terminal stress-response checkpoint (TP53 apoptosis/senescence cascade)"
+    },
+    {
+      "step_index": 98,
+      "motif_window": "AAAGT",
+      "opcode": "WAKE",
+      "boolean_gate": "OR_GATE",
+      "trigger_rule": "Non-local flanking grammar override primes chromatin competence"
+    },
+    {
+      "step_index": 99,
+      "motif_window": "AAGTT",
+      "opcode": "WAKE",
+      "boolean_gate": "OR_GATE",
+      "trigger_rule": "Non-local flanking grammar override primes chromatin competence"
+    },
+    {
+      "step_index": 126,
+      "motif_window": "GCCAC",
+      "opcode": "WAKE",
+      "boolean_gate": "OR_GATE",
+      "trigger_rule": "Non-local flanking grammar override primes chromatin competence"
+    },
+    {
+      "step_index": 127,
+      "motif_window": "CCACC",
+      "opcode": "WAKE",
+      "boolean_gate": "OR_GATE",
+      "trigger_rule": "Non-local flanking grammar override primes chromatin competence"
+    },
+    {
+      "step_index": 130,
+      "motif_window": "CCGTC",
+      "opcode": "WAKE",
+      "boolean_gate": "OR_GATE",
+      "trigger_rule": "Non-local flanking grammar override primes chromatin competence"
+    },
+    {
+      "step_index": 134,
+      "motif_window": "CCAGG",
+      "opcode": "WAKE",
+      "boolean_gate": "OR_GATE",
+      "trigger_rule": "Non-local flanking grammar override primes chromatin competence"
+    },
+    {
+      "step_index": 137,
+      "motif_window": "GGGAG",
+      "opcode": "WAKE",
+      "boolean_gate": "OR_GATE",
+      "trigger_rule": "Non-local flanking grammar override primes chromatin competence"
+    },
+    {
+      "step_index": 144,
+      "motif_window": "GGTAG",
+      "opcode": "WAKE",
+      "boolean_gate": "OR_GATE",
+      "trigger_rule": "Non-local flanking grammar override primes chromatin competence"
+    },
+    {
+      "step_index": 148,
+      "motif_window": "GCTGC",
+      "opcode": "WAKE",
+      "boolean_gate": "OR_GATE",
+      "trigger_rule": "Non-local flanking grammar override primes chromatin competence"
+    }
+  ],
+  "active_gates": [
+    "OR_GATE",
+    "XOR_GATE"
+  ],
+  "execution_summary": "18 check spots decoded (2 active Boolean gate types) -> gram:d375f08877987e15"
+}
+

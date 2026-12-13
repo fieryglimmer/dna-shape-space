@@ -10,7 +10,8 @@
 - `src/topology.rs`: Linking-number supercoiling (`Lk = Tw + Wr`) and plectoneme buckling
 - `src/geometry3d.rs`: 3D Angstrom centerline coordinates and `.pdb` export
 - `src/catalog.rs`: 5 canonical 1D-vs-3D failure cases (`CAT-001`..`CAT-005`)
-- `src/scanner.rs`: Sliding-window genomic hotspot scanner (`--batch-scan`)
+- `src/opcodes.rs: Check-spot opcode & Boolean gate decoder (gram:<16-hex>, --opcodes)
+- src/scanner.rs`: Sliding-window genomic hotspot scanner (`--batch-scan`)
 - `src/provenance.rs`: ES256 manifest signing and offline verification
 - `viewer.html`: Browser 3D trajectory viewer with `.attest.json` and `.pdb` loader
 
