@@ -127,23 +127,27 @@ pub fn diagnose_letter_fallacy(
     let ta = compute_shape_tensor(seq_a)?;
     let tb = compute_shape_tensor(seq_b)?;
     let mut total_err = 0.0;
+    let mut min_step_sim = 1.0_f64;
     for (sa, sb) in ta.steps.iter().zip(tb.steps.iter()) {
         let e_mgw = (sa.mgw_angstrom - sb.mgw_angstrom).abs() / 2.5;
         let e_prot = (sa.prot_deg - sb.prot_deg).abs() / 12.0;
         let e_roll = (sa.roll_deg - sb.roll_deg).abs() / 8.0;
         let e_ep = (sa.ep_kte - sb.ep_kte).abs() / 7.0;
         let e_stiff = (sa.stiffness - sb.stiffness).abs();
-        total_err += (e_mgw + e_prot + e_roll + e_ep + e_stiff) / 5.0;
+        let step_err = ((e_mgw + e_prot + e_roll + e_ep + e_stiff) / 5.0).min(1.0);
+        let step_sim = 1.0 - step_err;
+        if min_step_sim > step_sim {
+            min_step_sim = step_sim;
+        }
+        total_err += step_err;
     }
-    let mean_err = (total_err / (ta.steps.len() as f64)).min(1.0);
-    let shape_sim = 1.0 - mean_err;
+    let shape_sim = 1.0 - (total_err / (ta.steps.len() as f64));
 
     let failure_mode = if 0.35 >= seq_id && shape_sim >= 0.85 {
         "ISO_PHYSICAL_PERMUTATION (0-35% ATCG letter match, >=85% identical 3D MGW/EP/stiffness)"
             .into()
-    } else if seq_id >= 0.75 && 0.70 >= shape_sim {
-        "CRYPTIC_BIOPHYSICAL_COLLAPSE (>=75% ATCG letter match, severe 3D hinge/MGW/EP disruption)"
-            .into()
+    } else if seq_id >= 0.75 && (0.70 >= shape_sim || 0.45 >= min_step_sim) {
+        "CRYPTIC_BIOPHYSICAL_COLLAPSE (>=75% ATCG letter match, severe local 3D hinge/MGW/EP rupture)".into()
     } else {
         "CONCORDANT_OR_INTERMEDIATE".into()
     };
@@ -152,6 +156,7 @@ pub fn diagnose_letter_fallacy(
         length_bp: a.len(),
         sequence_identity: seq_id,
         shape_similarity: shape_sim,
+        min_step_similarity: min_step_sim,
         failure_mode,
     })
 }
