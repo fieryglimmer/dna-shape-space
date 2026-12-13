@@ -112,6 +112,7 @@ dependencies = [
 name = "dna-shape-space"
 version = "0.1.0"
 dependencies = [
+ "base64",
  "c2pa-project-core",
  "hex",
  "p256",

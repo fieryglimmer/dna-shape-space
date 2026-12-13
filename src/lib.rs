@@ -196,11 +196,17 @@ pub fn attest_shape_tensor_c2pa(
             ),
             training_mining_policy: Some("notAllowed".to_string()),
         },
-        signature: String::new(),
+        signature: None,
     };
 
     let sig: Signature = signing_key.sign(&manifest.claim_bytes());
-    manifest.signature = hex::encode(sig.to_bytes());
+    let sig_b64 =
+        base64::Engine::encode(&base64::engine::general_purpose::STANDARD, sig.to_bytes());
+    manifest.signature = Some(c2pa_project_core::c2pa::C2paSignatureBlock {
+        alg: "ES256".to_string(),
+        key_id: "dna-shape-key-1".to_string(),
+        value: sig_b64,
+    });
     Ok((manifest, public_key_sec1))
 }
 

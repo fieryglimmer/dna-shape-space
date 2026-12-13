@@ -12,3 +12,4 @@ sha2 = "0.10"
 hex = "0.4"
 c2pa-project-core = { path = "../ai-project-mark/crates/core" }
 p256 = { version = "0.13", features = ["ecdsa"] }
+base64 = "0.22"
