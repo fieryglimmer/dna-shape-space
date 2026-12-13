@@ -15,12 +15,14 @@
 - `src/topology.rs`: Linking-number partitioning ($\Delta Lk = \Delta Tw + \Delta Wr$), superhelical density ($\sigma$), torsional stress ($\text{pN}\cdot\text{nm}$), and plectoneme buckling threshold analysis.
 - `src/geometry3d.rs`: 3D Cartesian centerline reconstruction (`x, y, z` Ångströms) and `.pdb` backbone export (`export_pdb_backbone`).
 - `src/catalog.rs`: Canonical **Catalog of 1D Sequence-Only Failures** (`CAT-001` through `CAT-005`).
+- `src/grammar_correlator.rs`: Dual-system correlator comparing local 2-mer mechanics against 5-mer flanking syntax (`correlate_2mer_vs_5mer`) to test where functional sequence grammar overrides local stacking.
 - `src/scanner.rs`: Sliding-window genomic hotspot scanner (`scan_genomic_windows`).
 
 ## CLI Quickstart
 ```bash
 cargo test
 cargo run -- --catalog
+cargo run -- --correlate-models data/human_hbb_promoter_grch38.fa
 cargo run -- --compare AAAAAAAA AAACGAAA
 cargo run -- --topology ATATATATATATATATATATATATATATAT -0.22
 cargo run -- --batch-scan data/human_hbb_promoter_grch38.fa 30 15 -0.22

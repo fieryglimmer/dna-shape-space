@@ -2,6 +2,7 @@ use dna_shape_space::{
     catalog::run_catalog_benchmarks,
     compute_shape_tensor, diagnose_letter_fallacy,
     geometry3d::export_pdb_backbone,
+    grammar_correlator::correlate_2mer_vs_5mer,
     provenance::{attest_shape_tensor_es256, verify_shape_manifest, ShapeProvenanceManifest},
     scanner::scan_genomic_windows,
     topology::analyze_sequence_supercoiling,
@@ -67,6 +68,12 @@ fn main() {
             let m: ShapeProvenanceManifest = serde_json::from_value(val["provenance_manifest"].clone()).unwrap();
             assert!(verify_shape_manifest(&m, &pk));
             println!("VERIFIED Provenance Bundle: {} | Fingerprint: {} | ES256: VALID", path, m.assertion.shape_fingerprint);
+        }
+Some("--correlate-models") => {
+            let arg = args.get(2).expect("FASTA path or DNA sequence");
+            let seq = if std::path::Path::new(arg).exists() { read_fasta_seq(arg) } else { arg.clone() };
+            let corr = correlate_2mer_vs_5mer(&seq).expect("valid sequence");
+            println!("{}", serde_json::to_string_pretty(&corr).unwrap());
         }
         Some("--catalog") => {
             for c in run_catalog_benchmarks().unwrap() {

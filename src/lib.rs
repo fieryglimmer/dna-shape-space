@@ -1,5 +1,6 @@
 pub mod catalog;
 pub mod geometry3d;
+pub mod grammar_correlator;
 pub mod provenance;
 pub mod scanner;
 pub mod topology;
@@ -238,5 +239,13 @@ mod tests {
         let wins = scanner::scan_genomic_windows(seq, 24, 12, -0.22).unwrap();
         assert_eq!(wins.len(), 4);
         assert!(wins[0].plectoneme_buckled);
+    }
+
+    #[test]
+    fn test_dual_2mer_vs_5mer_grammar_correlation() {
+        let corr = grammar_correlator::correlate_2mer_vs_5mer("GGGGCGAAAATTTTCCCC").unwrap();
+        assert!(corr.mgw_rmse_angstrom > 0.15);
+        assert!(corr.fingerprint_2mer.starts_with("genome:"));
+        assert!(corr.fingerprint_5mer.starts_with("genome5m:"));
     }
 }
