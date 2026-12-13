@@ -16,7 +16,7 @@
 - `src/geometry3d.rs`: 3D Cartesian centerline reconstruction (`x, y, z` Ångströms) and `.pdb` backbone export (`export_pdb_backbone`).
 - `src/catalog.rs`: Canonical **Catalog of 1D Sequence-Only Failures** (`CAT-001` through `CAT-005`).
 - `src/grammar_correlator.rs`: Dual-system correlator comparing local 2-mer mechanics against 5-mer flanking syntax (`correlate_2mer_vs_5mer`) to test where functional sequence grammar overrides local stacking.
-- `src/opcodes.rs: Check-spot opcode & Boolean gate decoder (gram:<16-hex>, --opcodes)
+- ``src/opcodes.rs``: Check-spot opcode & Boolean gate decoder (``gram:<16-hex>``, ``--opcodes``)
 - src/scanner.rs`: Sliding-window genomic hotspot scanner (`scan_genomic_windows`).
 
 ## CLI Quickstart
