@@ -1,0 +1,24 @@
+﻿
+running 8 tests
+test tests::test_catalog_of_failures_iso_physical_permutation ... ok
+test tests::test_catalog_of_failures_cryptic_biophysical_collapse ... ok
+test tests::test_supercoiling_plectoneme_buckling ... ok
+test tests::test_sliding_window_genomic_scanner ... ok
+test tests::test_dual_2mer_vs_5mer_grammar_correlation ... ok
+test tests::test_3d_centerline_and_5mc_epigenetics ... ok
+test tests::test_expanded_catalog_benchmarks ... ok
+test tests::test_es256_provenance_attestation_roundtrip ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+

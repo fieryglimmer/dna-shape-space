@@ -1,0 +1,6 @@
+﻿[CAT-001] ISO_PHYSICAL_PERMUTATION | 1D=0% vs 3D=100.0% (min_step=100.0%) | MGW 3.45->3.45 A | EP -12.8->-12.8 kT/e
+[CAT-002] CRYPTIC_BIOPHYSICAL_COLLAPSE | 1D=75% vs 3D=78.9% (min_step=23.1%) | MGW 3.45->4.18 A | EP -12.8->-10.8 kT/e
+[CAT-003] TATA_BOX_HINGE_ANOMALY | 1D=75% vs 3D=92.4% (min_step=61.6%) | MGW 4.25->4.54 A | EP -10.6->-9.8 kT/e
+[CAT-004] A_TRACT_PHASING_CURVATURE | 1D=90% vs 3D=92.2% (min_step=32.5%) | MGW 4.69->4.69 A | EP -9.6->-9.6 kT/e
+[CAT-005] CPG_METHYLATION_STIFFENING | 1D=88% vs 3D=92.5% (min_step=61.1%) | MGW 4.18->3.95 A | EP -10.8->-11.5 kT/e
+

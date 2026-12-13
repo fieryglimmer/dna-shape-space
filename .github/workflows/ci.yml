@@ -14,4 +14,13 @@ jobs:
           components: rustfmt, clippy
       - run: cargo fmt --check
       - run: cargo clippy --all-targets -- -D warnings
-      - run: cargo test -- --nocapture
+      - run: mkdir -p logs
+      - run: cargo test -- --nocapture | tee logs/ci_unit_tests.log
+      - run: cargo run -- --catalog | tee logs/ci_catalog_benchmarks.log
+      - run: cargo run -- --correlate-models data/human_hbb_promoter_grch38.fa | tee logs/ci_hbb_correlation.json
+      - run: cargo run -- --grammar-scan data/human_hbb_promoter_grch38.fa 0.35 | tee logs/ci_hbb_grammar_hotspots.log
+      - run: cargo run -- --verify-attestation data/hbb_promoter.attest.json | tee -a logs/ci_unit_tests.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dna-shape-space-experiment-logs
+          path: logs/

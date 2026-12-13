@@ -23,6 +23,7 @@
 cargo test
 cargo run -- --catalog
 cargo run -- --correlate-models data/human_hbb_promoter_grch38.fa
+cargo run -- --grammar-scan data/human_hbb_promoter_grch38.fa 0.35
 cargo run -- --compare AAAAAAAA AAACGAAA
 cargo run -- --topology ATATATATATATATATATATATATATATAT -0.22
 cargo run -- --batch-scan data/human_hbb_promoter_grch38.fa 30 15 -0.22
@@ -33,3 +34,7 @@ cargo run -- --verify-attestation data/hbb_promoter.attest.json
 
 ## Interactive 3D Viewer
 Open `viewer.html` in any browser to rotate 3D DNA trajectories, adjust superhelical linking number (`Delta_Lk`), or load/drop exported `.attest.json` and `.pdb` files directly onto the canvas.
+
+## Research Paper & Experimental Logs
+- See [docs/PAPER_GRAMMAR_VS_INCIDENTAL_SHAPE.md](docs/PAPER_GRAMMAR_VS_INCIDENTAL_SHAPE.md) for the formal hypothesis framework and GRCh38 promoter results.
+- Reproducible CLI run logs are archived under `logs/` locally and uploaded as workflow artifacts in GitHub Actions.

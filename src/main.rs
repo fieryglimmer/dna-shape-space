@@ -2,7 +2,7 @@ use dna_shape_space::{
     catalog::run_catalog_benchmarks,
     compute_shape_tensor, diagnose_letter_fallacy,
     geometry3d::export_pdb_backbone,
-    grammar_correlator::correlate_2mer_vs_5mer,
+    grammar_correlator::{correlate_2mer_vs_5mer, scan_grammar_hotspots},
     provenance::{attest_shape_tensor_es256, verify_shape_manifest, ShapeProvenanceManifest},
     scanner::scan_genomic_windows,
     topology::analyze_sequence_supercoiling,
@@ -74,6 +74,17 @@ Some("--correlate-models") => {
             let seq = if std::path::Path::new(arg).exists() { read_fasta_seq(arg) } else { arg.clone() };
             let corr = correlate_2mer_vs_5mer(&seq).expect("valid sequence");
             println!("{}", serde_json::to_string_pretty(&corr).unwrap());
+        }
+Some("--grammar-scan") => {
+            let arg = args.get(2).expect("FASTA path or DNA sequence");
+            let thresh = args.get(3).and_then(|v| v.parse::<f64>().ok()).unwrap_or(0.35);
+            let seq = if std::path::Path::new(arg).exists() { read_fasta_seq(arg) } else { arg.clone() };
+            for g in scan_grammar_hotspots(&seq, thresh).expect("valid sequence") {
+                println!(
+                    "Step {:>3} [{}] | 2-mer MGW={:.2}A -> 5-mer MGW={:.2}A (|dMGW|={:.2}A, |dEP|={:.2}kT/e) | {}",
+                    g.step_index, g.pentamer_window, g.mgw_2mer_angstrom, g.mgw_5mer_angstrom, g.delta_mgw_angstrom, g.delta_ep_kte, g.classification
+                );
+            }
         }
         Some("--catalog") => {
             for c in run_catalog_benchmarks().unwrap() {

@@ -174,3 +174,47 @@ pub fn correlate_2mer_vs_5mer(raw_seq: &str) -> Result<DualModelCorrelation, Str
         hypothesis_regime: regime,
     })
 }
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct GrammarHotspot {
+    pub step_index: usize,
+    pub pentamer_window: String,
+    pub mgw_2mer_angstrom: f64,
+    pub mgw_5mer_angstrom: f64,
+    pub delta_mgw_angstrom: f64,
+    pub delta_ep_kte: f64,
+    pub classification: String,
+}
+
+pub fn scan_grammar_hotspots(
+    raw_seq: &str,
+    min_delta_mgw: f64,
+) -> Result<Vec<GrammarHotspot>, String> {
+    let t2 = compute_shape_tensor(raw_seq)?;
+    let t5 = compute_pentamer_shape_tensor(raw_seq)?;
+    let cleaned: String = raw_seq
+        .chars()
+        .filter(|c| !c.is_whitespace())
+        .map(|c| c.to_ascii_uppercase())
+        .collect();
+    let bytes = cleaned.as_bytes();
+
+    let mut spots = Vec::new();
+    for (i, (s2, s5)) in t2.steps.iter().zip(t5.steps.iter()).enumerate() {
+        let d_mgw = (s5.mgw_angstrom - s2.mgw_angstrom).abs();
+        if d_mgw >= min_delta_mgw {
+            let win_start = i.saturating_sub(2);
+            let win_end = (i + 3).min(bytes.len());
+            let motif = std::str::from_utf8(&bytes[win_start..win_end]).unwrap_or("?????");
+            spots.push(GrammarHotspot {
+                step_index: i,
+                pentamer_window: motif.to_string(),
+                mgw_2mer_angstrom: s2.mgw_angstrom,
+                mgw_5mer_angstrom: s5.mgw_angstrom,
+                delta_mgw_angstrom: d_mgw,
+                delta_ep_kte: (s5.ep_kte - s2.ep_kte).abs(),
+                classification: "SYNTACTIC_GRAMMAR_OVERRIDE_LOCUS".into(),
+            });
+        }
+    }
+    Ok(spots)
+}

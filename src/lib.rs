@@ -247,5 +247,7 @@ mod tests {
         assert!(corr.mgw_rmse_angstrom > 0.15);
         assert!(corr.fingerprint_2mer.starts_with("genome:"));
         assert!(corr.fingerprint_5mer.starts_with("genome5m:"));
+        let spots = grammar_correlator::scan_grammar_hotspots("GGGGCGAAAATTTTCCCC", 0.35).unwrap();
+        assert!(!spots.is_empty());
     }
 }
