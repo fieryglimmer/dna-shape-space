@@ -155,35 +155,54 @@ pub fn diagnose_letter_fallacy(
     })
 }
 
-/// Binds a 3D DNA shape-space tensor (`genome:<32-hex>`) to an out-of-tree C2PA provenance manifest.
+/// Binds a 3D DNA shape-space tensor (`genome:<32-hex>`) to an ES256-signed out-of-tree C2PA manifest.
 pub fn attest_shape_tensor_c2pa(
     tensor: &DnaShapeTensor,
     researcher_did: &str,
     study_id: &str,
     secret_key_hex: &str,
-) -> Result<c2pa_project_core::c2pa::C2paManifest, String> {
-    let assertion = c2pa_project_core::c2pa::CodeProvenanceAssertion {
-        project_id: study_id.to_string(),
-        commit_sha: tensor.shape_fingerprint.clone(),
-        human_initiator_did: researcher_did.to_string(),
-        model_id: "dna-shape-space-v0.1.0".to_string(),
-        model_version: "0.1.0".to_string(),
-        timestamp_utc: "2026-12-12T00:00:00Z".to_string(),
-        generation_seed: None,
-        compute_cost_micros: 0,
-        ai_generated_lines: 0,
-        total_committed_lines: tensor.length_bp as u32,
-        parent_claim_sha256: None,
-        tree_sha256: Some(
-            tensor
-                .shape_fingerprint
-                .trim_start_matches("genome:")
-                .to_string(),
-        ),
-        training_mining_policy: Some("notAllowed".to_string()),
+) -> Result<(c2pa_project_core::c2pa::C2paManifest, Vec<u8>), String> {
+    use p256::ecdsa::{signature::Signer, Signature, SigningKey};
+
+    let sk_bytes =
+        hex::decode(secret_key_hex.trim()).map_err(|e| format!("Invalid hex key: {e}"))?;
+    let signing_key =
+        SigningKey::from_slice(&sk_bytes).map_err(|e| format!("Invalid P-256 key: {e}"))?;
+    let public_key_sec1 = signing_key
+        .verifying_key()
+        .to_encoded_point(false)
+        .as_bytes()
+        .to_vec();
+
+    let mut manifest = c2pa_project_core::c2pa::C2paManifest {
+        standard: "org.suitemark.code.provenance/v0.3.3".to_string(),
+        assertion: c2pa_project_core::c2pa::CodeProvenanceAssertion {
+            project_id: study_id.to_string(),
+            commit_sha: tensor.shape_fingerprint.clone(),
+            human_initiator_did: researcher_did.to_string(),
+            model_id: "dna-shape-space-v0.1.0".to_string(),
+            model_version: "0.1.0".to_string(),
+            timestamp_utc: "2026-12-12T00:00:00Z".to_string(),
+            generation_seed: None,
+            compute_cost_micros: 0,
+            ai_generated_lines: 0,
+            total_committed_lines: tensor.length_bp as u32,
+            parent_claim_sha256: None,
+            tree_sha256: Some(
+                tensor
+                    .shape_fingerprint
+                    .trim_start_matches("genome:")
+                    .to_string(),
+            ),
+            training_mining_policy: Some("notAllowed".to_string()),
+        },
+        signature_alg: "ES256".to_string(),
+        signature_hex: String::new(),
     };
-    c2pa_project_core::c2pa::C2paManifest::sign_es256_hex(assertion, secret_key_hex)
-        .map_err(|e| format!("C2PA ES256 signing error: {e:?}"))
+
+    let sig: Signature = signing_key.sign(&manifest.claim_bytes());
+    manifest.signature_hex = hex::encode(sig.to_bytes());
+    Ok((manifest, public_key_sec1))
 }
 
 #[cfg(test)]
@@ -214,17 +233,16 @@ mod tests {
     fn test_c2pa_provenance_attestation_roundtrip() {
         let tensor = compute_shape_tensor("AAAAAAAA").unwrap();
         let sk_hex = "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20";
-        let manifest = attest_shape_tensor_c2pa(
+        let (manifest, pk_sec1) = attest_shape_tensor_c2pa(
             &tensor,
             "did:web:suitemark.org:research",
             "dna-shape-study-1",
             sk_hex,
         )
         .unwrap();
+        assert!(c2pa_project_core::c2pa::verify_signature(
+            &manifest, &pk_sec1
+        ));
         assert_eq!(manifest.assertion.commit_sha, tensor.shape_fingerprint);
-        assert_eq!(
-            manifest.assertion.training_mining_policy.as_deref(),
-            Some("notAllowed")
-        );
     }
 }

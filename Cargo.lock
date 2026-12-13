@@ -114,6 +114,7 @@ version = "0.1.0"
 dependencies = [
  "c2pa-project-core",
  "hex",
+ "p256",
  "serde",
  "serde_json",
  "sha2",
