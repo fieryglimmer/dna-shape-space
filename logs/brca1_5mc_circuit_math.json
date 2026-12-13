@@ -7,7 +7,7 @@
   "wake_redundancy_m": 13,
   "silencing_resilience_p10": 1.0000000000000007e-13,
   "max_single_point_fragility": 0.0769,
-  "critical_5mc_threshold_rho_c": 1.0,
+  "critical_5mc_threshold_rho_c": 0.0722,
   "phase_state": "INSULATING_PHASE (SLEEP / NOT_GATE dominant)",
   "burst_regime": "BASAL_GATED (Standard initiation)"
 }

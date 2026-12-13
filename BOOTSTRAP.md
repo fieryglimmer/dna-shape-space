@@ -10,7 +10,7 @@
 - `src/topology.rs`: Linking-number supercoiling (`Lk = Tw + Wr`) and plectoneme buckling
 - `src/geometry3d.rs`: 3D Angstrom centerline coordinates and `.pdb` export
 - `src/catalog.rs`: 5 canonical 1D-vs-3D failure cases (`CAT-001`..`CAT-005`)
-- ``src/math_model.rs`: Circuit compression, Boolean fragility, and epigenetic phase-transition analyzer (`--analyze-circuit`)
+- `src/math_model.rs``: Circuit compression, Boolean fragility, and epigenetic phase-transition analyzer (`--analyze-circuit`)
 - `src/opcodes.rs``: Check-spot opcode & Boolean gate decoder (``gram:<16-hex>``, ``--opcodes``)
 - src/scanner.rs`: Sliding-window genomic hotspot scanner (`--batch-scan`)
 - `src/provenance.rs`: ES256 manifest signing and offline verification

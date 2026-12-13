@@ -7,7 +7,7 @@
   "wake_redundancy_m": 24,
   "silencing_resilience_p10": 1.0000000000000014e-24,
   "max_single_point_fragility": 1.0,
-  "critical_5mc_threshold_rho_c": 1.0,
+  "critical_5mc_threshold_rho_c": 0.1333,
   "phase_state": "CONDUCTING_PHASE (WAKE / OR_GATE active)",
   "burst_regime": "SYNCHRONIZED_QUEUE (Pol II PAUSE buffer present)"
 }

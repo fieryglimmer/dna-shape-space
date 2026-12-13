@@ -40,3 +40,12 @@
 | ***MYC* P2 (GRCh38)** | `gram:45a75b270a706a52` | `50` | `WAKE:47`, `OPERATE:1`, `KILL:1`, `INTERRUPT:1` | `AND`, `NAND`, `OR`, `XOR` | High-density `WAKE` (`47` syntactic priming spots) driving an `OPERATE` initiation gate. |
 | ***BRCA1* Active (GRCh38)** | `gram:811a239bf610f632` | `31` | `WAKE:24`, `PAUSE:1`, `KILL:5`, `INTERRUPT:1` | `NAND`, `OR`, `XOR` | Unmethylated bidirectional repair promoter regulated by a promoter-proximal `PAUSE` queue and `WAKE` priming. |
 | ***BRCA1* `5mC` Silenced** | `gram:a907112fec43dbe0` | `78` | `SLEEP:60`, `WAKE:13`, `KILL:4`, `INTERRUPT:1` | `NOT`, `NAND`, `OR`, `XOR` | Epigenetic methylation flips the circuit to `60` `SLEEP` (`NOT_GATE`) locks and erases the `PAUSE` state. |
+## 8. Circuit Mathematics & Phase-Transition Metrics (--analyze-circuit)
+
+| Regulatory Locus / State | Grammar ID | Compression | Fragility I_max(f) | Silencing Resilience (0.1^m) | Critical 5mC Threshold (rho_c) | Dynamical / Burst Regime |
+| :--- | :---: | :---: | :---: | :---: | :---: | :--- |
+| ***HBB* (GRCh38)** | `gram:eaa93bd9aefae073` | `97.04%` | `1.0` | `1.00E-021` | `1.0` | `BASAL_GATED (Standard initiation)` |
+| ***TP53* (GRCh38)** | `gram:d375f08877987e15` | `98.01%` | `0.0588` | `1.00E-017` | `0.2833` | `BASAL_GATED (Standard initiation)` |
+| ***MYC* P2 (GRCh38)** | `gram:45a75b270a706a52` | `94.48%` | `1.0` | `1.00E-047` | `0.2238` | `HIGH_GAIN_BURSTING (Dense WAKE array, unbuffered)` |
+| ***BRCA1* Active (GRCh38)** | `gram:811a239bf610f632` | `96.58%` | `1.0` | `1.00E-024` | `0.1333` | `SYNCHRONIZED_QUEUE (Pol II PAUSE buffer present)` |
+| ***BRCA1* 5mC Silenced** | `gram:a907112fec43dbe0` | `91.39%` | `0.0769` | `1.00E-013` | `0.0722` | `BASAL_GATED (Standard initiation)` |

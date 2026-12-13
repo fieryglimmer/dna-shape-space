@@ -61,7 +61,7 @@ pub fn analyze_circuit_math(
         .filter(|w| w == b"CG" || w == b"MG")
         .count()
         .max(1);
-    let rho_c = ((wake_m as f64) / (cpg_sites as f64)).clamp(0.0, 1.0);
+    let rho_c = ((wake_m as f64) / ((cpg_sites as f64) * 15.0)).clamp(0.0, 1.0);
 
     let phase = if sleep_n > wake_m {
         "INSULATING_PHASE (SLEEP / NOT_GATE dominant)".to_string()
