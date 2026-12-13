@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>DNA Shape-Space 3D Biophysical &amp; Supercoiling Viewer</title>
+<style>
+  body { margin: 0; background: #0b0f17; color: #e2e8f0; font-family: system-ui, sans-serif; display: flex; flex-direction: column; height: 100vh; }
+  header { padding: 12px 20px; background: #111827; border-bottom: 1px solid #1f2937; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  input, select, button { background: #1f2937; color: #f8fafc; border: 1px solid #374151; border-radius: 6px; padding: 6px 10px; font-size: 13px; }
+  button { background: #2563eb; border-color: #3b82f6; cursor: pointer; font-weight: 600; }
+  #metrics { padding: 8px 20px; background: #0f172a; font-size: 13px; border-bottom: 1px solid #1e293b; display: flex; gap: 20px; flex-wrap: wrap; }
+  canvas { flex: 1; width: 100%; cursor: grab; }
+</style>
+</head>
+<body>
+<header>
+  <strong>DNA Shape-Space 3D</strong>
+  <select id="preset">
+    <option value="ACCCTAGGGTTGGCCAATCTACTCCCAGGAGCAGGGAGGGCAGGAGCCAGGGCTGGGCATAAAAGTCAGGGCAGAGCCATCTATTGCTTACATTTGCTTCTGACACAACTGTGTTCACTAGCAACCTCAAACAGACACCAT">GRCh38 HBB Promoter (Wild-Type)</option>
+    <option value="ACCCTAGGGTTGGCCAATCTACTCCCAGGAGCAGGGAGGGCAGGAGCCAGGGCTGGGCATAGAAGTCAGGGCAGAGCCATCTATTGCTTACATTTGCTTCTGACACAACTGTGTTCACTAGCAACCTCAAACAGACACCAT">HBB Beta-Thalassemia (-28 A&gt;G)</option>
+    <option value="ATATATATATATATATATATATATATATAT">Poly-d(AT) Plectoneme Hinge</option>
+    <option value="AAAAAAAAAAAA">Poly-dA Rigid A-Tract</option>
+  </select>
+  <label>&#916;Lk: <input id="dlk" type="range" min="-1.5" max="1.5" step="0.05" value="-0.85" /><span id="dlkVal">-0.85</span></label>
+  <button id="renderBtn">Simulate 3D Trajectory</button>
+</header>
+<div id="metrics"></div>
+<canvas id="cv"></canvas>
+<script>
+const STEP_MAP = {
+  AA:[3.45,-15.2,0.6,35.6,-12.8,0.92], TT:[3.45,-15.2,0.6,35.6,-12.8,0.92],
+  AT:[3.90,-14.0,-0.8,33.4,-11.0,0.85], TA:[5.35,-10.5,4.8,36.2,-7.8,0.25],
+  CG:[5.85,-6.8,5.4,34.8,-6.6,0.22], GC:[5.40,-8.2,0.4,34.4,-7.4,0.68],
+  CA:[5.60,-9.2,5.1,35.2,-7.1,0.28], TG:[5.60,-9.2,5.1,35.2,-7.1,0.28],
+  AC:[4.95,-11.6,1.2,34.1,-8.6,0.64], GT:[4.95,-11.6,1.2,34.1,-8.6,0.64],
+  GG:[5.75,-7.5,3.2,33.6,-6.9,0.74], CC:[5.75,-7.5,3.2,33.6,-6.9,0.74],
+  GA:[4.65,-12.4,2.1,35.8,-9.3,0.62], TC:[4.65,-12.4,2.1,35.8,-9.3,0.62],
+  AG:[4.80,-11.8,2.8,34.2,-8.9,0.58], CT:[4.80,-11.8,2.8,34.2,-8.9,0.58]
+};
+let rotY = 0.4, rotX = 0.25, dragging = false, lastX = 0, lastY = 0, pts = [];
+const cv = document.getElementById("cv"), ctx = cv.getContext("2d");
+
+function simulate() {
+  const seq = document.getElementById("preset").value.trim().toUpperCase();
+  const dlk = parseFloat(document.getElementById("dlk").value);
+  document.getElementById("dlkVal").textContent = dlk.toFixed(2);
+  const steps = [];
+  for (let i = 0; i < seq.length - 1; i++) steps.push(STEP_MAP[seq.slice(i, i + 2)] || [5.0,-10.0,2.0,34.5,-8.5,0.5]);
+  const n = steps.length, relTw = n / 10.5, sigma = dlk / relTw;
+  const meanStiff = steps.reduce((a, b) => a + b[5], 0) / n;
+  const dTw = dlk * (0.38 - 0.14 * (meanStiff - 0.5)), dWr = dlk - dTw;
+  const buckled = Math.abs(sigma) >= 0.045 && seq.length >= 20;
+  const wrRad = buckled ? 18.0 * Math.min(Math.abs(dWr), 2.5) : 3.5 * Math.abs(dWr);
+
+  pts = [{x:0, y:0, z:0, mgw:steps[0][0], ep:steps[0][4]}];
+  let x=0, y=0, z=0, yaw=0, pitch=0, rollAcc=0;
+  steps.forEach((s, idx) => {
+    rollAcc += s[3] * Math.PI / 180;
+    const bend = s[2] * Math.PI / 180 * 0.45;
+    pitch += bend * Math.cos(rollAcc); yaw += bend * Math.sin(rollAcc);
+    const ph = 2 * Math.PI * idx / n;
+    x += 3.38 * Math.sin(pitch) * Math.cos(yaw) - wrRad * Math.sin(ph) / n;
+    y += 3.38 * Math.sin(pitch) * Math.sin(yaw) + wrRad * Math.cos(ph) / n;
+    z += 3.38 * Math.cos(pitch);
+    pts.push({x, y, z, mgw:s[0], ep:s[4]});
+  });
+  const cx = pts.reduce((a,p)=>a+p.x,0)/pts.length, cy = pts.reduce((a,p)=>a+p.y,0)/pts.length, cz = pts.reduce((a,p)=>a+p.z,0)/pts.length;
+  pts.forEach(p => { p.x -= cx; p.y -= cy; p.z -= cz; });
+  document.getElementById("metrics").innerHTML = `<span>Length: <b>${seq.length} bp</b></span><span>&#963;: <b>${sigma.toFixed(4)}</b></span><span>&#916;Tw: <b>${dTw.toFixed(3)}</b> | &#916;Wr: <b>${dWr.toFixed(3)}</b></span><span>Regime: <b>${buckled ? "PLECTONEME_BUCKLED" : "PRE_BUCKLING"}</b></span>`;
+  draw();
+}
+
+function draw() {
+  cv.width = cv.clientWidth; cv.height = cv.clientHeight;
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  const scale = Math.min(cv.width, cv.height) / 140;
+  const proj = pts.map(p => {
+    const x1 = p.x * Math.cos(rotY) - p.z * Math.sin(rotY);
+    const z1 = p.x * Math.sin(rotY) + p.z * Math.cos(rotY);
+    const y2 = p.y * Math.cos(rotX) - z1 * Math.sin(rotX);
+    return { sx: cv.width/2 + x1 * scale, sy: cv.height/2 + y2 * scale, mgw: p.mgw };
+  });
+  for (let i = 0; i < proj.length - 1; i++) {
+    const t = Math.max(0, Math.min(1, (proj[i].mgw - 3.4) / 2.5));
+    ctx.strokeStyle = `rgb(${Math.round(56 + 199*t)}, ${Math.round(189 - 110*t)}, ${Math.round(248 - 180*t)})`;
+    ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(proj[i].sx, proj[i].sy); ctx.lineTo(proj[i+1].sx, proj[i+1].sy); ctx.stroke();
+  }
+}
+
+cv.onmousedown = e => { dragging = true; lastX = e.clientX; lastY = e.clientY; };
+window.onmouseup = () => dragging = false;
+window.onmousemove = e => { if (!dragging) return; rotY += (e.clientX - lastX)*0.01; rotX += (e.clientY - lastY)*0.01; lastX = e.clientX; lastY = e.clientY; draw(); };
+document.getElementById("renderBtn").onclick = simulate;
+document.getElementById("dlk").oninput = simulate;
+document.getElementById("preset").onchange = simulate;
+window.onresize = draw;
+simulate();
+</script>
+</body>
+</html>

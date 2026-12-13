@@ -3,6 +3,7 @@ pub mod geometry3d;
 pub mod provenance;
 pub mod scanner;
 pub mod topology;
+pub mod wasm;
 
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
