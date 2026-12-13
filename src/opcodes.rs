@@ -82,8 +82,7 @@ pub fn decode_control_tape(
             if !gates.contains(&"NAND_GATE".to_string()) {
                 gates.push("NAND_GATE".into());
             }
-        } else if i >= 20
-            && 65 >= i
+        } else if (20..=65).contains(&i)
             && (win.starts_with("GCGC") || win.starts_with("CCGG") || win.starts_with("GGCC"))
         {
             spots.push(CheckSpotOpcode {
