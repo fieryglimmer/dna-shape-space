@@ -1,0 +1,2 @@
+﻿Usage: cargo run -- [--compare A B | --compare-fasta FA FB | --topology SEQ DLK | --batch-scan FA W S DLK | --export-pdb FA PDB DLK | --export-attestation FA JSON | --verify-attestation JSON | --catalog]
+

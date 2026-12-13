@@ -1,6 +1,7 @@
 pub mod catalog;
 pub mod geometry3d;
 pub mod grammar_correlator;
+pub mod math_model;
 pub mod opcodes;
 pub mod provenance;
 pub mod scanner;
@@ -263,5 +264,12 @@ mod tests {
             .check_spots
             .iter()
             .any(|s| s.opcode == "SLEEP" && s.boolean_gate == "NOT_GATE"));
+    }
+
+    #[test]
+    fn test_circuit_math_extrapolation() {
+        let m = math_model::analyze_circuit_math("GGCTGGGCATAAAAGTCAGGGCAGAGCCATCTATTGCTTACATTTGCTTCTGACACAACTGTGTTCACTAGCAACCTCAAACAGACACCAT", -0.85).unwrap();
+        assert!(m.compression_ratio > 0.90);
+        assert_eq!(m.max_single_point_fragility, 1.0);
     }
 }

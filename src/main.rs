@@ -3,6 +3,7 @@ use dna_shape_space::{
     compute_shape_tensor, diagnose_letter_fallacy,
     geometry3d::export_pdb_backbone,
     grammar_correlator::{correlate_2mer_vs_5mer, scan_grammar_hotspots},
+    math_model::analyze_circuit_math,
     opcodes::decode_control_tape,
     provenance::{attest_shape_tensor_es256, verify_shape_manifest, ShapeProvenanceManifest},
     scanner::scan_genomic_windows,
