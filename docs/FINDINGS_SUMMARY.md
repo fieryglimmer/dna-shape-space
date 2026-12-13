@@ -49,3 +49,9 @@
 | ***MYC* P2 (GRCh38)** | `gram:45a75b270a706a52` | `94.48%` | `1.0` | `1.00E-047` | `0.2238` | `HIGH_GAIN_BURSTING (Dense WAKE array, unbuffered)` |
 | ***BRCA1* Active (GRCh38)** | `gram:811a239bf610f632` | `96.58%` | `1.0` | `1.00E-024` | `0.1333` | `SYNCHRONIZED_QUEUE (Pol II PAUSE buffer present)` |
 | ***BRCA1* 5mC Silenced** | `gram:a907112fec43dbe0` | `91.39%` | `0.0769` | `1.00E-013` | `0.0722` | `BASAL_GATED (Standard initiation)` |
+### Planned Next Milestones (`M6`–`M10`)
+- **M6 — Manuscript Consolidation (`docs/PAPER_GRAMMAR_VS_INCIDENTAL_SHAPE.md`):** Restructure Sections 1–6 into a cohesive, publication-ready manuscript draft with unified notation and empirical tables.
+- **M7 — Multi-Kilobase Loci & 3D Gate Visualization (`viewer.html`):** Extend `--opcodes` and `--analyze-circuit` across full enhancer–promoter–terminator circuits and render decoded check-spot Boolean gates directly onto the 3D DNA trajectory in `viewer.html`.
+- **M8 — Falsification Benchmark 1 & 2 (`--falsify-benchmark`):** Implement automated Iso-Physical Spacer Swap invariance tests (preserving `gram:<16-hex>` while distorting spacer 3D geometry) and ClinVar pathogenic vs. benign variant enrichment scoring against high-fragility ($I_i(f) = 1.0$) check spots.
+- **M9 — Falsification Benchmark 3 (scRNA-seq Burst Noise vs. `PAUSE` Queue):** Validate $M/G/1$ queueing predictions by testing whether `PAUSE`-gated promoters (`SYNCHRONIZED_QUEUE`) exhibit lower single-cell Fano factor variance than unbuffered `HIGH_GAIN_BURSTING` loci.
+- **M10 — Falsification Benchmark 4 (`5mC` Percolation Titration $\rho_c$):** Test step-function transcriptional collapse at $\rho_M \approx \rho_c$ against linear methylation decay across partial-methylation tumor/bisulfite datasets (*BRCA1* $\rho_c = 0.1333$ vs. *TP53* $\rho_c = 0.2833$ vs. *HBB* $\rho_c = 1.0$).
