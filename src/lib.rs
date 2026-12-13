@@ -194,7 +194,7 @@ mod tests {
     }
 
     #[test]
-    fn test_c2pa_provenance_attestation_roundtrip() {
+    fn test_es256_provenance_attestation_roundtrip() {
         let tensor = compute_shape_tensor("AAAAAAAA").unwrap();
         let sk_hex = "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20";
         let (manifest, pk_sec1) = provenance::attest_shape_tensor_es256(

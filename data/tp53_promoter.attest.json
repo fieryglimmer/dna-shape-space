@@ -1,5 +1,6 @@
 {
-  "c2pa_manifest": {
+  "length_bp": 151,
+  "provenance_manifest": {
     "assertion": {
       "generator": "dna-shape-space/0.1.0",
       "length_bp": 151,
@@ -16,7 +17,6 @@
     },
     "standard": "org.dna-shape-space.provenance/v1.0"
   },
-  "length_bp": 151,
   "public_key_sec1_hex": "04515c3d6eb9e396b904d3feca7f54fdcd0cc1e997bf375dca515ad0a6c3b4035f4536be3a50f318fbf9a5475902a221502bef0d57e08c53b2cc0a56f17d9f9354",
   "shape_fingerprint": "genome:b21660c8d41d636a03618962a3503d78",
   "steps": [

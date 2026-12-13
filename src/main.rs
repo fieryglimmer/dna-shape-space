@@ -50,21 +50,21 @@ fn main() {
             std::fs::write(out, export_pdb_backbone(&seq, dlk).unwrap()).unwrap();
             println!("Exported 3D Angstrom DNA centerline PDB to {}", out);
         }
-        Some("--export-c2pa") => {
+        Some("--export-attestation") => {
             let seq = read_fasta_seq(args.get(2).expect("FASTA path"));
             let out = args.get(3).expect("JSON path");
             let tensor = compute_shape_tensor(&seq).unwrap();
             let sk = "0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20";
             let (manifest, pk) = attest_shape_tensor_es256(&tensor, "did:web:dna-shape-space.org:research", "grch38-promoter", sk).unwrap();
-            let bundle = serde_json::json!({"shape_fingerprint": tensor.shape_fingerprint, "length_bp": tensor.length_bp, "public_key_sec1_hex": hex::encode(pk), "c2pa_manifest": manifest, "steps": tensor.steps});
+            let bundle = serde_json::json!({"shape_fingerprint": tensor.shape_fingerprint, "length_bp": tensor.length_bp, "public_key_sec1_hex": hex::encode(pk), "provenance_manifest": manifest, "steps": tensor.steps});
             std::fs::write(out, serde_json::to_string_pretty(&bundle).unwrap()).unwrap();
             println!("Exported verified ES256 shape-space bundle to {}", out);
         }
-        Some("--verify-c2pa") => {
+        Some("--verify-attestation") => {
             let path = args.get(2).expect("bundle path");
             let val: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(path).unwrap()).unwrap();
             let pk = hex::decode(val["public_key_sec1_hex"].as_str().unwrap()).unwrap();
-            let m: ShapeProvenanceManifest = serde_json::from_value(val["c2pa_manifest"].clone()).unwrap();
+            let m: ShapeProvenanceManifest = serde_json::from_value(val["provenance_manifest"].clone()).unwrap();
             assert!(verify_shape_manifest(&m, &pk));
             println!("VERIFIED Provenance Bundle: {} | Fingerprint: {} | ES256: VALID", path, m.assertion.shape_fingerprint);
         }
@@ -73,6 +73,6 @@ fn main() {
                 println!("[{}] {} | 1D={:.0}% vs 3D={:.1}% (min_step={:.1}%) | MGW {:.2}->{:.2} A | EP {:.1}->{:.1} kT/e", c.id, c.category, c.comparison.sequence_identity * 100.0, c.comparison.shape_similarity * 100.0, c.comparison.min_step_similarity * 100.0, c.mean_mgw_a, c.mean_mgw_b, c.mean_ep_a, c.mean_ep_b);
             }
         }
-        _ => println!("Usage: cargo run -- [--compare A B | --compare-fasta FA FB | --topology SEQ DLK | --batch-scan FA W S DLK | --export-pdb FA PDB DLK | --export-c2pa FA JSON | --verify-c2pa JSON | --catalog]"),
+        _ => println!("Usage: cargo run -- [--compare A B | --compare-fasta FA FB | --topology SEQ DLK | --batch-scan FA W S DLK | --export-pdb FA PDB DLK | --export-attestation FA JSON | --verify-attestation JSON | --catalog]"),
     }
 }

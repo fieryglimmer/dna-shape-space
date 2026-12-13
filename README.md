@@ -1,6 +1,6 @@
 # dna-shape-space
 
-**3D DNA Shape-Space Biophysical Tensor Engine, Supercoiling Topology Simulator (`Lk = Tw + Wr`), and C2PA Cryptographic Provenance Attestor**
+**3D DNA Shape-Space Biophysical Tensor Engine, Supercoiling Topology Simulator (`Lk = Tw + Wr`), and ES256 Dataset Provenance Attestor**
 
 `dna-shape-space` moves genomic modeling beyond 1D `ATCG` letter-matching by projecting DNA sequences (including epigenetic 5-methylcytosine `5mC` / `M`) into a **6-channel continuous 3D biophysical shape-space**:
 1. **Minor Groove Width (`MGW`, Å)**
@@ -25,6 +25,6 @@ cargo run -- --compare AAAAAAAA AAACGAAA
 cargo run -- --topology ATATATATATATATATATATATATATATAT -0.22
 cargo run -- --batch-scan data/human_hbb_promoter_grch38.fa 30 15 -0.22
 cargo run -- --export-pdb data/human_hbb_promoter_grch38.fa data/hbb_promoter.pdb -0.85
-cargo run -- --export-c2pa data/human_hbb_promoter_grch38.fa data/hbb_promoter.c2pa.json
-cargo run -- --verify-c2pa data/hbb_promoter.c2pa.json
+cargo run -- --export-attestation data/human_hbb_promoter_grch38.fa data/hbb_promoter.attest.json
+cargo run -- --verify-attestation data/hbb_promoter.attest.json
 ```
