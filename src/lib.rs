@@ -175,7 +175,7 @@ pub fn attest_shape_tensor_c2pa(
         .to_vec();
 
     let mut manifest = c2pa_project_core::c2pa::C2paManifest {
-        standard: "org.suitemark.code.provenance/v0.3.3".to_string(),
+        claim_generator: "dna-shape-space/0.1.0".to_string(),
         assertion: c2pa_project_core::c2pa::CodeProvenanceAssertion {
             project_id: study_id.to_string(),
             commit_sha: tensor.shape_fingerprint.clone(),
@@ -196,12 +196,11 @@ pub fn attest_shape_tensor_c2pa(
             ),
             training_mining_policy: Some("notAllowed".to_string()),
         },
-        signature_alg: "ES256".to_string(),
-        signature_hex: String::new(),
+        signature: String::new(),
     };
 
     let sig: Signature = signing_key.sign(&manifest.claim_bytes());
-    manifest.signature_hex = hex::encode(sig.to_bytes());
+    manifest.signature = hex::encode(sig.to_bytes());
     Ok((manifest, public_key_sec1))
 }
 
