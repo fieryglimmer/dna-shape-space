@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this software, opcode algebra, or manuscript framework, please cite it as below."
+title: "dna-shape-space: Sparse Operational Control Grammar vs. Incidental 3D DNA Shape"
+authors:
+  - alias: "fieryglimmer"
+repository-code: "https://github.com"
+license: "MIT AND CC-BY-4.0"
+keywords:
+  - dna-shape
+  - regulatory-grammar
+  - boolean-circuits
+  - epigenetics
+  - computational-biology
+  - rust
